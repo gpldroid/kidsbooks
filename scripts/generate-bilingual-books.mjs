@@ -4,16 +4,16 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
-const W=595.2756,H=841.8898,BLACK=rgb(0,0,0),WHITE=rgb(1,1,1);
+const W=595.2756,H=841.8898,BLACK=rgb(0,0,0);
 const books=[
 {slug:"pequenos-guardianes-del-bosque",title:"Pequeños Guardianes del Bosque",language:"es",welcomeTitle:"¡Hola, pequeño explorador!",welcome:"Descubre el bosque página a página. Colorea árboles, animales y pequeños tesoros de la naturaleza. Usa tus colores favoritos y recuerda observar y cuidar a todos los seres vivos.",back:"Una aventura para colorear entre árboles, animales y naturaleza.",scenes:["Árbol y bellotas","Zorro en el claro","Conejo entre flores","Ardilla y piñas","Búho en una rama","Ciervo en el bosque","Erizo y hojas","Mariposas en el prado","Setas y helechos","Pájaro y nido","Arroyo del bosque","Gran escena del bosque"]},
 {slug:"little-ocean-explorers",title:"Little Ocean Explorers",language:"en",welcomeTitle:"Welcome, young explorer!",welcome:"Dive into a friendly ocean adventure. Color sea creatures, coral gardens, and the wonders beneath the waves. Choose your favorite colors and remember to care for our oceans and every living thing.",back:"A cheerful coloring adventure beneath the waves.",scenes:["Friendly whale","Sea turtle","Dolphin and waves","Octopus in the reef","Seahorse and sea grass","Clownfish and coral","Jellyfish drifting","Crab on the shore","Starfish and shells","Penguin by the sea","Underwater garden","Ocean friends together"]}
 ];
 function ln(p,x1,y1,x2,y2,w){p.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:w||2.2,color:BLACK});}
-function c(p,x,y,r){p.drawCircle({x,y,size:r,borderColor:BLACK,borderWidth:2.2,color:WHITE});}
-function e(p,x,y,rx,ry){p.drawEllipse({x,y,xScale:rx,yScale:ry,borderColor:BLACK,borderWidth:2.2,color:WHITE});}
+function c(p,x,y,r){p.drawCircle({x,y,size:r,borderColor:BLACK,borderWidth:2.2});}
+function e(p,x,y,rx,ry){p.drawEllipse({x,y,xScale:rx,yScale:ry,borderColor:BLACK,borderWidth:2.2});}
 function t(p,s,x,y,size,font,color){p.drawText(s,{x,y,size,font,color:color||BLACK,maxWidth:W-90,lineHeight:size*1.5});}
-function pth(p,d,w=2.2){p.drawSvgPath(d,{borderColor:BLACK,borderWidth:w,color:WHITE});}
+function pth(p,d,w=2.2){p.drawSvgPath(d,{borderColor:BLACK,borderWidth:w});}
 function scene(p,n,o){
  const g=BLACK;
  if(!o){
