@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "npm run generate:books && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "validate": "npm run generate:books && node scripts/validate-books.mjs",
