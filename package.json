@@ -9,8 +9,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "validate": "node scripts/validate-books.mjs",
-    "test": "node --test"
+    "validate": "npm run generate:books && node scripts/validate-books.mjs",
+    "test": "node --test",
+    "generate:books": "node scripts/generate-bilingual-books.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

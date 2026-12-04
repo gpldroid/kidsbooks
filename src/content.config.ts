@@ -8,6 +8,7 @@ const books = defineCollection({
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     description: z.string().min(20).max(220),
     age: z.string().min(1).max(20),
+    language: z.enum(["es", "en"]).default("es"),
     pages: z.number().int().positive().max(200),
     category: z.string().min(2).max(40),
     keywords: z.array(z.string().min(2).max(60)).default([]),

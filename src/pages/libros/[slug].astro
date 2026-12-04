@@ -35,7 +35,7 @@ const bookStructuredData = {
   "name": book.data.title,
   "description": book.data.description,
   "image": new URL(coverUrl, Astro.site).href,
-  "inLanguage": "es",
+  "inLanguage": book.data.language === "en" ? "en" : "es",
   "numberOfPages": book.data.pages,
   "genre": "Libro infantil para colorear",
   "keywords": book.data.keywords.join(", "),
