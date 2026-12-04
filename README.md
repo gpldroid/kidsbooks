@@ -23,7 +23,9 @@ Consulta [el historial de GitHub Actions](https://github.com/gpldroid/kidsbooks/
 - Taxonomía centralizada, breadcrumbs y enlaces entre categorías, libros y títulos relacionados.
 - Palabras clave y frases de búsqueda en metadatos, búsqueda del catálogo y datos estructurados.
 - Contenido administrado mediante Markdown y validado con Zod.
-- Portadas SVG y archivos PDF servidos desde `public/`.
+- Portadas SVG originales y archivos PDF vectoriales servidos desde public/.
+- Fichas multilingües en español e inglés mediante el campo language (es / en).
+- Generación reproducible de PDFs nuevos mediante npm run generate:books; la validación regenera los archivos antes de comprobar su paginación y tamaño A4.
 - Navegación compartida: menú de escritorio y barra inferior móvil.
 - Tarjetas de libros con efectos CSS 2D/3D, sombras y estados accesibles.
 - Diseño responsive, iconos SVG, foco visible y soporte para `prefers-reduced-motion`.
@@ -129,6 +131,13 @@ El esquema de contenido está definido en `src/content.config.ts`:
 | `publishedAt` | Fecha |
 
 No agregues campos al Markdown sin actualizar primero el esquema y el validador correspondiente.
+
+## Libros bilingües añadidos
+
+- **Pequeños Guardianes del Bosque** — español, edades 4–8, 12 escenas originales, 27 páginas A4.
+- **Little Ocean Explorers** — inglés, ages 4–8, 12 original scenes, 27 A4 pages.
+
+Los briefs editoriales están en docs/briefs/. Los PDFs se generan de forma reproducible desde scripts/generate-bilingual-books.mjs.
 
 ## Libro publicado de referencia
 
