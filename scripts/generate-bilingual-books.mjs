@@ -14,6 +14,11 @@ function c(p,x,y,r){p.drawCircle({x,y,size:r,borderColor:BLACK,borderWidth:2.2})
 function e(p,x,y,rx,ry){p.drawEllipse({x,y,xScale:rx,yScale:ry,borderColor:BLACK,borderWidth:2.2});}
 function t(p,s,x,y,size,font,color){p.drawText(s,{x,y,size,font,color:color||BLACK,maxWidth:W-90,lineHeight:size*1.5});}
 function poly(p,points,w=2.2){for(let i=0;i<points.length-1;i++)ln(p,points[i][0],points[i][1],points[i+1][0],points[i+1][1],w);}
+function drawColoringPageFrame(p){
+ p.drawRectangle({x:42,y:22,width:W-84,height:H-44,borderColor:BLACK,borderWidth:1.6});
+ [[120,720],[475,720],[120,170],[475,170]].forEach(a=>{ln(p,a[0]-9,a[1],a[0]+9,a[1],1.5);ln(p,a[0],a[1]-9,a[0],a[1]+9,1.5);});
+ ln(p,130,105,465,105,1.4);
+}
 function scene(p,n,o){
  const x=297,y=430;
  if(!o){
@@ -145,7 +150,7 @@ async function make(book){
  const pdf=await PDFDocument.create(),regular=await pdf.embedFont(StandardFonts.Helvetica),bold=await pdf.embedFont(StandardFonts.HelveticaBold);
  let p=pdf.addPage([W,H]);p.drawRectangle({x:0,y:0,width:W,height:H,color:rgb(.95,.98,.94)});p.drawRectangle({x:22,y:22,width:W-44,height:H-44,borderColor:rgb(.1,.3,.2),borderWidth:5});c(p,300,570,110);c(p,180,650,45);c(p,430,650,45);t(p,book.title,55,350,book.language==="es"?29:36,bold,rgb(.08,.28,.17));t(p,book.language==="es"?"Libro para colorear · 4–8 años":"A Coloring Book · Ages 4–8",95,300,16,bold,rgb(.1,.3,.2));t(p,"12 original coloring scenes",165,95,14,bold,rgb(.1,.3,.2));
  p=pdf.addPage([W,H]);t(p,book.welcomeTitle,55,700,25,bold);t(p,book.welcome,55,620,17,regular);t(p,book.language==="es"?"¡Que empiece la aventura!":"Let the adventure begin!",55,470,18,bold);
- for(let i=0;i<book.scenes.length;i++){p=pdf.addPage([W,H]);scene(p,i,book.language==="en");pdf.addPage([W,H]);}
+ for(let i=0;i<book.scenes.length;i++){p=pdf.addPage([W,H]);drawColoringPageFrame(p);scene(p,i,book.language==="en");pdf.addPage([W,H]);}
  p=pdf.addPage([W,H]);t(p,book.back,65,430,20,bold);t(p,book.title,65,385,18,bold);pdf.setTitle(book.title);pdf.setAuthor("KidsBooks");pdf.setSubject("Original children's coloring book");
  fs.writeFileSync(path.join(ROOT,"public/books",book.slug+".pdf"),await pdf.save());console.log("Generated "+book.slug+".pdf: "+pdf.getPageCount()+" A4 pages");
 }
