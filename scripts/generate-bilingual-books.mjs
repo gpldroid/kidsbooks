@@ -11,7 +11,7 @@ const books=[
 ];
 function ln(p,x1,y1,x2,y2,w){p.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:w||2.2,color:BLACK});}
 function c(p,x,y,r){p.drawCircle({x,y,size:r,borderColor:BLACK,borderWidth:2.2});}
-function e(p,x,y,rx,ry){p.drawEllipse({x,y,xScale:rx,yScale:ry,borderColor:BLACK,borderWidth:2.2,color:WHITE});}
+function e(p,x,y,rx,ry){p.drawEllipse({x,y,xScale:rx,yScale:ry,borderColor:BLACK,borderWidth:2.2});}
 function t(p,s,x,y,size,font,color){p.drawText(s,{x,y,size,font,color:color||BLACK,maxWidth:W-90,lineHeight:size*1.5});}
 function pth(p,d,w=2.2){p.drawSvgPath(d,{borderColor:BLACK,borderWidth:w});}
 function scene(p,n,o){
