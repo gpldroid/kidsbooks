@@ -42,7 +42,7 @@ const bookStructuredData = {
   "audience": { "@type": "PeopleAudience", "suggestedMinAge": Number(book.data.age.split("-")[0]), "suggestedMaxAge": Number(book.data.age.split("-")[1] ?? book.data.age) }
 };
 ---
-<BaseLayout title={book.data.title} description={book.data.description} keywords={[book.data.category, `libro para colorear ${book.data.category.toLocaleLowerCase("es")}`, ...book.data.keywords]} ogImage={book.data.cover} type="article">
+<BaseLayout lang={book.data.language} title={book.data.title} description={book.data.description} keywords={[book.data.category, `libro para colorear ${book.data.category.toLocaleLowerCase("es")}`, ...book.data.keywords]} ogImage={book.data.cover} type="article">
   <Header />
   <script type="application/ld+json" set:html={JSON.stringify(bookStructuredData)} />
   <main class="container-page min-h-[65vh] py-12">
