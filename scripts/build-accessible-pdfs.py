@@ -103,7 +103,9 @@ def build_book(book):
     p = P(stylename="CoverTitle")
     p.addText(book["title"])
     doc.text.addElement(p)
-    add_text(doc.text, "A Coloring Book · Ages 4–8" if book["language"] == "en" else "Libro para colorear · 4–8 años", "CoverSubtitle")
+    age_label = str(book.get("age", "4–8")).replace(" años", "")
+    subtitle = ("A Coloring Book · Ages " if book["language"] == "en" else "Libro para colorear · ") + age_label + ("" if book["language"] == "en" else " años")
+    add_text(doc.text, subtitle, "CoverSubtitle")
     cover_description = "Cover artwork for " + book["title"] + ", a children's coloring book."
     add_svg(doc, doc.text, ROOT / "public" / book["coverImage"].lstrip("/"),
         book["title"] + " — cover illustration", cover_description,
@@ -125,7 +127,8 @@ def build_book(book):
     # Page 27: back page
     add_heading(doc.text, book["title"], 1)
     add_text(doc.text, book["back"])
-    add_text(doc.text, "12 original coloring illustrations · A4 portrait · KidsBooks", "Centered")
+    footer = "12 original coloring illustrations · A4 portrait · KidsBooks" if book["language"] == "en" else "12 ilustraciones originales para colorear · A4 vertical · KidsBooks"
+    add_text(doc.text, footer, "Centered")
 
     out_dir = Path(tempfile.mkdtemp(prefix="kidsbooks-odt-"))
     try:
