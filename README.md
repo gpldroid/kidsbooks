@@ -144,12 +144,15 @@ No agregues campos al Markdown sin actualizar primero el esquema y el validador 
 - **Mis primeros vehículos** — español, edades 3–4, transporte, 12 escenas, 27 páginas A4.
 - **Aventura entre planetas** — español, edades 6–8, espacio, 12 escenas, 27 páginas A4.
 - **Pequeñas ideas para un planeta verde** — español, edades 8–10, ciencia y sostenibilidad, 12 escenas, 27 páginas A4.
+- **Ritmos y sonidos** — español, edades 4–6, música, 12 escenas, 27 páginas A4.
+- **Puentes y grandes construcciones** — español, edades 6–8, ingeniería, 12 escenas, 27 páginas A4.
+- **Atlas de la Tierra y los mapas** — español, edades 8–10, geografía, 12 escenas, 27 páginas A4.
 
-Los tres títulos nuevos incluyen 36 ilustraciones vectoriales SVG originales. Su producción diferencia el grosor de línea y la densidad de detalles por edad. Los briefs editoriales están en docs/briefs/. Los PDFs se generan de forma reproducible mediante `npm run generate:books`, que ejecuta los generadores bilingüe y por edades.
+Los tres títulos de la primera serie y los tres títulos de esta nueva entrega incluyen 72 ilustraciones vectoriales SVG originales en total. Su producción diferencia el grosor de línea y la densidad de detalles por edad. Los briefs editoriales están en docs/briefs/. Los PDFs se generan de forma reproducible mediante `npm run generate:books`, que ejecuta los generadores bilingüe y por edades.
 
 ## Accesibilidad de los PDF
 
-Los cinco libros de la colección actual se generan como Tagged PDF mediante LibreOffice a partir de documentos ODF estructurados. Incluyen título e idioma documental (`es-ES` o `en-US`) y textos alternativos en los elementos `Figure` para la portada y las doce ilustraciones.
+Los ocho libros de la colección actual se generan como Tagged PDF mediante LibreOffice a partir de documentos ODF estructurados. Incluyen título e idioma documental (`es-ES` o `en-US`) y textos alternativos en los elementos `Figure` para la portada y las doce ilustraciones.
 
 **Validación automatizada completada:** los cinco PDF superaron veraPDF con el perfil PDF/UA-1 en GitHub Actions. Los cinco archivos informan `Tagged: yes`, contienen 27 páginas A4 en los títulos de la serie por edades y mantienen metadatos de título e idioma. La validación de la biblioteca también contrastó el número real de páginas con cada ficha.
 

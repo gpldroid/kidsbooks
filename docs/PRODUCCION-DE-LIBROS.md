@@ -29,3 +29,16 @@ npm run preview
 ## Regla de publicación
 
 Un libro no está terminado por haber generado sus imágenes o exportado un PDF. Está listo solo cuando el PDF final se ha inspeccionado, sus metadatos coinciden, las validaciones pasan y el archivo publicado se puede descargar.
+
+
+## Nueva entrega — música, ingeniería y geografía
+
+Se incorporan tres libros españoles adicionales sin repetir los temas de transporte, espacio y sostenibilidad de la entrega anterior:
+
+| Título | Edad | Tema | Slug | Páginas |
+|---|---:|---|---|---:|
+| Ritmos y sonidos | 4–6 | Música | ritmos-y-sonidos | 27 |
+| Puentes y grandes construcciones | 6–8 | Ingeniería | puentes-y-grandes-construcciones | 27 |
+| Atlas de la Tierra y los mapas | 8–10 | Geografía | atlas-de-tierra-y-mapas | 27 |
+
+Cada libro contiene 12 escenas vectoriales SVG originales, portada, bienvenida, 12 reversos protectores y contraportada. `scripts/generate-discovery-books.mjs` produce las fichas, briefs, ilustraciones, portadas y manifiesto PDF; el generador está integrado en `npm run generate:books`. La publicación requiere que CI valide cada nuevo PDF con veraPDF PDF/UA-1 y que GitHub Pages compruebe las seis nuevas rutas de ficha y descarga.
