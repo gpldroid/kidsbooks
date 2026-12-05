@@ -213,7 +213,7 @@ async function makeManifest(){
  for (const file of fs.readdirSync(contentDir).filter(name => name.endsWith(".md"))) {
   const {data} = matter(fs.readFileSync(path.join(contentDir, file), "utf8"));
   if (generatedSlugs.has(data.slug) || typeof data.pdf !== "string") continue;
-  const pdfPath = path.join(ROOT, "public", data.pdf.replace(/^\//, ""));
+  const pdfPath = path.join(ROOT, "public", data.pdf.slice(1));
   if (!fs.existsSync(pdfPath)) continue;
   const document = await PDFDocument.load(fs.readFileSync(pdfPath));
   const title = typeof data.title === "string" ? data.title : "KidsBooks";
