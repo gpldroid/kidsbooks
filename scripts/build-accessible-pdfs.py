@@ -26,7 +26,7 @@ def add_heading(parent, text, level=1):
 
 def add_svg(doc, parent, image_path, title, description, width="18cm", height="25.45cm"):
     href = doc.addPicture(str(image_path))
-    frame = Frame(name=title[:60], width=width, height=height, anchortype="paragraph")
+    frame = Frame(name=title[:60], description=description, width=width, height=height, anchortype="paragraph")
     frame.addElement(SvgTitle(text=title))
     frame.addElement(SvgDesc(text=description))
     frame.addElement(Image(href=href, type="simple", show="embed", actuate="onLoad"))
