@@ -38,7 +38,6 @@ const bookStructuredData = {
   "inLanguage": book.data.language === "en" ? "en" : "es",
   "numberOfPages": book.data.pages,
   "datePublished": book.data.publishedAt.toISOString().slice(0, 10),
-  "inLanguage": book.data.language === "en" ? "en" : "es",
   "isAccessibleForFree": true,
   "mainEntityOfPage": new URL(`${base}libros/${book.data.slug}/`, Astro.site).href,
   "encodingFormat": "application/pdf",
