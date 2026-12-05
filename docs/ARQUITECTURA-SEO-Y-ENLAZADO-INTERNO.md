@@ -65,7 +65,7 @@ La implementación sigue las recomendaciones vigentes de Google Search Central; 
 1. Ejecutar generación de libros, validación de contenido y PDFs, pruebas, Astro/TypeScript y build.
 2. Validar los JSON-LD con Rich Results Test / Schema Markup Validator; la presencia de `Book` o `BreadcrumbList` no garantiza rich results.
 3. Revisar sitemap, robots.txt, canonical, enlaces internos, alt text y respuestas HTTP de las páginas y PDFs.
-4. Comprobar Core Web Vitals en datos de campo cuando haya suficientes visitas; no sustituirها بنتائج Lighthouse وحدها.
+4. Comprobar Core Web Vitals en datos de campo cuando haya suficientes visitas; no sustituir los datos de campo por puntuaciones aisladas de Lighthouse.
 5. En Search Console, inspeccionar URLs representativas, إرسال sitemap، ومراقبة الفهرسة وتقارير الأداء بعد النشر.
 
-La indexación y ترتيب النتائج قرارات Google؛ لا يمكن ضمانها عبر تعديل الشيفرة وحده.
+La indexación y el orden de los resultados dependen de Google; no pueden garantizarse mediante cambios de código.
