@@ -66,7 +66,6 @@ En desarrollo local, Astro utiliza normalmente `http://localhost:4321/`. El pref
 | `npm run preview` | Sirve localmente el último build |
 | `npm run check` | Comprueba Astro y TypeScript |
 | `npm run validate` | Genera y valida metadatos, rutas, archivos y PDF |
-| `python3 scripts/build-accessible-pdfs.py` | Generador interno de PDF etiquetados; requiere LibreOffice, `odfpy` y `pikepdf` |
 | `npm test` | Ejecuta las pruebas automatizadas |
 
 Antes de integrar cambios, ejecuta:
