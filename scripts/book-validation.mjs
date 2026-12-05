@@ -99,7 +99,7 @@ export function validateBook(data, fileName, exists = fs.existsSync) {
  * @param {number} expectedPages
  * @returns {Promise<string[]>}
  */
-export async function validatePdfPageCount(pdfPath, expectedPages) {
+export async function validatePdfPageCount(pdfPath, expectedPages, requireTagged = false) {
   try {
     const bytes = await fs.promises.readFile(pdfPath);
     const document = await PDFDocument.load(bytes, { updateMetadata: false });
@@ -109,6 +109,12 @@ export async function validatePdfPageCount(pdfPath, expectedPages) {
     const languageEntry = document.catalog.get(PDFName.of("Lang"));
     const documentLanguage = languageEntry instanceof PDFString ? languageEntry.decodeText() : "";
     if (!documentLanguage) errors.push(`PDF ${pdfPath}: falta el idioma principal (/Lang) en el catálogo del documento.`);
+    if (requireTagged) {
+      const structureTree = document.catalog.get(PDFName.of("StructTreeRoot"));
+      const markedInfo = document.catalog.get(PDFName.of("MarkInfo"));
+      if (!structureTree) errors.push(`PDF ${pdfPath}: falta la estructura etiquetada (/StructTreeRoot).`);
+      if (!markedInfo) errors.push(`PDF ${pdfPath}: falta el indicador de contenido etiquetado (/MarkInfo).`);
+    }
     if (actualPages !== expectedPages) {
       errors.push(`PDF ${pdfPath}: pages declara ${expectedPages}, pero el archivo contiene ${actualPages} páginas.`);
     }
@@ -160,7 +166,7 @@ export async function validateBookDirectory(directory = BOOKS_DIR, exists = fs.e
     if (typeof parsed.data.pdf === "string") {
       const pdfPath = resolvePublicAsset(parsed.data.pdf);
       if (pdfPath && exists(pdfPath) && typeof parsed.data.pages === "number") {
-        errors.push(...await validatePdfPageCount(pdfPath, parsed.data.pages));
+        errors.push(...await validatePdfPageCount(pdfPath, parsed.data.pages, parsed.data.accessibilityTagged === true));
       }
     }
   }

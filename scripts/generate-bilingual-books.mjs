@@ -2,7 +2,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PDFDocument, PDFName, StandardFonts, rgb } from "pdf-lib";
+import { execFileSync } from "node:child_process";
+import { PDFDocument, PDFName, PDFString, StandardFonts, rgb } from "pdf-lib";
 import matter from "gray-matter";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const W=595.2756,H=841.8898,BLACK=rgb(0,0,0);
@@ -147,33 +148,83 @@ function scene(p,n,o){
   }
  }
 }
-async function make(book){
- const pdf=await PDFDocument.create(),regular=await pdf.embedFont(StandardFonts.Helvetica),bold=await pdf.embedFont(StandardFonts.HelveticaBold);
- let p=pdf.addPage([W,H]);p.drawRectangle({x:0,y:0,width:W,height:H,color:rgb(.95,.98,.94)});p.drawRectangle({x:22,y:22,width:W-44,height:H-44,borderColor:rgb(.1,.3,.2),borderWidth:5});c(p,300,570,110);c(p,180,650,45);c(p,430,650,45);t(p,book.title,55,350,book.language==="es"?29:36,bold,rgb(.08,.28,.17));t(p,book.language==="es"?"Libro para colorear · 4–8 años":"A Coloring Book · Ages 4–8",95,300,16,bold,rgb(.1,.3,.2));t(p,"12 original coloring scenes",165,95,14,bold,rgb(.1,.3,.2));
- p=pdf.addPage([W,H]);t(p,book.welcomeTitle,55,700,25,bold);t(p,book.welcome,55,620,17,regular);t(p,book.language==="es"?"¡Que empiece la aventura!":"Let the adventure begin!",55,470,18,bold);
- for(let i=0;i<book.scenes.length;i++){p=pdf.addPage([W,H]);drawColoringPageFrame(p);scene(p,i,book.language==="en");pdf.addPage([W,H]);}
- p=pdf.addPage([W,H]);t(p,book.back,65,430,20,bold);t(p,book.title,65,385,18,bold);pdf.setTitle(book.title,{showInWindowTitleBar:true});pdf.setLanguage(book.language==="es"?"es-ES":"en-US");pdf.setAuthor("KidsBooks");pdf.setSubject("Original children's coloring book");
- fs.writeFileSync(path.join(ROOT,"public/books",book.slug+".pdf"),await pdf.save());console.log("Generated "+book.slug+".pdf: "+pdf.getPageCount()+" A4 pages");
+function xml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function cssColor(v){if(!v)return "none";return "#"+[v.red,v.green,v.blue].map(n=>Math.round(n*255).toString(16).padStart(2,"0")).join("");}
+function svgPage(){
+ const parts=[];
+ const y=v=>H-v;
+ return {
+  parts,
+  drawLine({start,end,thickness=2,color=BLACK}){parts.push('<line x1="'+start.x+'" y1="'+y(start.y)+'" x2="'+end.x+'" y2="'+y(end.y)+'" stroke="'+cssColor(color)+'" stroke-width="'+thickness+'" stroke-linecap="round"/>');},
+  drawCircle({x,y:cy,size,borderColor=BLACK,borderWidth=2,color}){parts.push('<circle cx="'+x+'" cy="'+y(cy)+'" r="'+size+'" fill="'+cssColor(color)+'" stroke="'+cssColor(borderColor)+'" stroke-width="'+borderWidth+'"/>');},
+  drawEllipse({x,y:cy,xScale,yScale,borderColor=BLACK,borderWidth=2,color}){parts.push('<ellipse cx="'+x+'" cy="'+y(cy)+'" rx="'+xScale+'" ry="'+yScale+'" fill="'+cssColor(color)+'" stroke="'+cssColor(borderColor)+'" stroke-width="'+borderWidth+'"/>');},
+  drawRectangle({x,y:cy,width,height,borderColor=BLACK,borderWidth=1,color}){parts.push('<rect x="'+x+'" y="'+(H-cy-height)+'" width="'+width+'" height="'+height+'" fill="'+cssColor(color)+'" stroke="'+cssColor(borderColor)+'" stroke-width="'+borderWidth+'"/>');},
+  drawText(value,{x,y:cy,size,font,color=BLACK,maxWidth=500,lineHeight=size*1.5}){
+   const words=String(value).split(/\s+/);let lines=[],line="";
+   for(const word of words){const next=line?line+" "+word:word;if(next.length*size*.53>maxWidth&&line){lines.push(line);line=word;}else line=next;}
+   if(line)lines.push(line);
+   const family=font?.name==="Helvetica-Bold"?"Arial":"Arial";
+   const weight=font?.name==="Helvetica-Bold"?"bold":"normal";
+   lines.forEach((lineText,i)=>parts.push('<text x="'+x+'" y="'+(H-cy+i*lineHeight)+'" font-family="'+family+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+cssColor(color)+'">'+xml(lineText)+'</text>'));
+  }
+ };
 }
-fs.mkdirSync(path.join(ROOT,"public/books"),{recursive:true});for(const b of books)await make(b);
-// Normalize document title and primary language across every published book PDF.
-// This preserves page content while making legacy catalogue PDFs consistent.
-const contentDir=path.join(ROOT,"src/content/books");
-for(const file of fs.readdirSync(contentDir).filter(name=>name.endsWith(".md"))){
- const {data}=matter(fs.readFileSync(path.join(contentDir,file),"utf8"));
- if(typeof data.pdf!=="string") continue;
- const pdfPath=path.join(ROOT,"public",data.pdf.replace(/^\//,""));
- if(!fs.existsSync(pdfPath)) continue;
- const document=await PDFDocument.load(fs.readFileSync(pdfPath));
- const title=typeof data.title==="string"?data.title:"KidsBooks";
- const language=data.language==="en"?"en-US":"es-ES";
- const langEntry=document.catalog.get(PDFName.of("Lang"));
- const currentLanguage=langEntry&&typeof langEntry.decodeText==="function"?langEntry.decodeText():"";
- let changed=false;
- if(document.getTitle()!==title){document.setTitle(title,{showInWindowTitleBar:true});changed=true;}
- if(currentLanguage!==language){document.setLanguage(language);changed=true;}
- if(changed){
-  fs.writeFileSync(pdfPath,await document.save());
-  console.log("Updated PDF metadata: "+path.basename(pdfPath)+" ("+language+")");
+function svgMarkup(page){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+page.parts.join("")+'</svg>';}
+const sceneDescriptions={
+ es:["Un gran roble con ramas extendidas, una copa frondosa y bellotas.","Un zorro amable sentado en un claro del bosque.","Un conejo de orejas largas entre pequeñas flores.","Una ardilla junto a una piña y un árbol.","Un búho posado en una rama con ojos grandes.","Un ciervo del bosque con una cornamenta ramificada.","Un erizo rodeado de hojas y pequeñas plantas.","Una mariposa con alas abiertas en un prado.","Setas, helechos y plantas que crecen en el suelo del bosque.","Un pájaro junto a su nido sobre una rama.","Un arroyo serpentea entre piedras y plantas.","Varios amigos del bosque reunidos entre árboles y plantas."],
+ en:["A friendly whale swimming with a small water spout and ocean waves.","A sea turtle with a patterned shell and four flippers.","A smiling dolphin swimming through gentle waves.","An octopus with eight curling arms and round eyes.","A seahorse floating beside strands of sea grass.","A fish with large fins and simple scale details.","A jellyfish drifting with long trailing tentacles.","A friendly crab with raised claws and walking legs.","A five-pointed starfish resting among small shells.","A penguin standing upright beside the sea.","A coral reef with branching sea plants and small fish.","A group of friendly ocean creatures swimming together."]
+};
+function renderSvg(book,index,cover=false){
+ const p=svgPage();
+ if(cover){
+  p.drawRectangle({x:22,y:22,width:W-44,height:H-44,borderColor:rgb(.1,.3,.2),borderWidth:5});
+  c(p,300,570,110);c(p,180,650,45);c(p,430,650,45);
+  t(p,book.title,55,350,book.language==="es"?29:36,{name:"Helvetica-Bold"},rgb(.08,.28,.17));
+  t(p,book.language==="es"?"Libro para colorear · 4–8 años":"A Coloring Book · Ages 4–8",95,300,16,{name:"Helvetica-Bold"},rgb(.1,.3,.2));
+  t(p,"12 original coloring scenes",165,95,14,{name:"Helvetica-Bold"},rgb(.1,.3,.2));
+ }else{
+  drawColoringPageFrame(p);scene(p,index,book.language==="en");
+ }
+ return svgMarkup(p);
+}
+async function makeManifest(){
+ const publicImages=path.join(ROOT,"public/images/illustrations");
+ const temp=path.join(ROOT,".tmp/kidsbooks-accessibility");
+ fs.mkdirSync(publicImages,{recursive:true});fs.mkdirSync(temp,{recursive:true});
+ const manifest=[];
+ for(const book of books){
+  const coverPath=path.join(publicImages,book.slug+"-cover.svg");
+  fs.writeFileSync(coverPath,renderSvg(book,0,true));
+  const scenes=[];
+  for(let i=0;i<book.scenes.length;i++){
+   const file=book.slug+"-"+String(i+1).padStart(2,"0")+".svg";
+   fs.writeFileSync(path.join(publicImages,file),renderSvg(book,i,false));
+   scenes.push({title:book.scenes[i],description:sceneDescriptions[book.language][i],image:"/images/illustrations/"+file});
+  }
+  manifest.push({...book,coverImage:"/images/illustrations/"+book.slug+"-cover.svg",scenes});
+ }
+ const manifestPath=path.join(temp,"books.json");
+ fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2));
+ execFileSync("python3",[path.join(ROOT,"scripts/build-accessible-pdfs.py"),manifestPath],{stdio:"inherit"});
+ // Preserve legacy PDFs while normalizing their document title and primary language.
+ // Do not rewrite the two newly tagged PDFs with pdf-lib: doing so would discard their structure tree.
+ const generatedSlugs = new Set(books.map(book => book.slug));
+ const contentDir = path.join(ROOT, "src/content/books");
+ for (const file of fs.readdirSync(contentDir).filter(name => name.endsWith(".md"))) {
+  const {data} = matter(fs.readFileSync(path.join(contentDir, file), "utf8"));
+  if (generatedSlugs.has(data.slug) || typeof data.pdf !== "string") continue;
+  const pdfPath = path.join(ROOT, "public", data.pdf.slice(1));
+  if (!fs.existsSync(pdfPath)) continue;
+  const document = await PDFDocument.load(fs.readFileSync(pdfPath));
+  const title = typeof data.title === "string" ? data.title : "KidsBooks";
+  const language = data.language === "en" ? "en-US" : "es-ES";
+  const langEntry = document.catalog.get(PDFName.of("Lang"));
+  const currentLanguage = langEntry instanceof PDFString ? langEntry.decodeText() : "";
+  let changed = false;
+  if (document.getTitle() !== title) { document.setTitle(title, {showInWindowTitleBar:true}); changed = true; }
+  if (currentLanguage !== language) { document.setLanguage(language); changed = true; }
+  if (changed) { fs.writeFileSync(pdfPath, await document.save()); console.log("Normalized legacy PDF metadata: " + path.basename(pdfPath)); }
  }
 }
+fs.mkdirSync(path.join(ROOT,"public/books"),{recursive:true});
+await makeManifest();
