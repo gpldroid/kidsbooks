@@ -16,7 +16,7 @@ const books = [
  {slug:"atlas-de-tierra-y-mapas",title:"Atlas de la Tierra y los mapas",age:"8-10",category:"Geografía",stroke:4.7,level:3,color:"#2563eb",welcomeTitle:"¡Explora nuestro planeta!",welcome:"Lee el paisaje con atención: montañas, ríos, costas y mapas cuentan historias sobre cómo es nuestro planeta.",back:"Cada mapa abre una puerta para conocer mejor la Tierra.",goal:"Reconocer paisajes y elementos cartográficos básicos mediante escenas ilustradas.",scenes:["Rosa de los vientos","Mapa de montañas y valles","Río desde su nacimiento al mar","Costa con acantilados","Volcán y capas de la Tierra","Desierto de dunas","Bosque de montaña","Llanura y campos","Islas y archipiélagos","Globo terráqueo con meridianos","Mapa topográfico","Paisajes del planeta"] }
 ];
 const svgOpen=(title,desc,body,stroke)=>`<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842"><title>${title}</title><desc>${desc}</desc><rect width="595" height="842" fill="#fff"/><g fill="none" stroke="#000" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
-const C=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`, R=(x,y,w,h,r=12)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/`, L=(x,y,a,b)=>`<path d="M${x} ${y} L${a} ${b}"/>`, P=(p)=>`<polygon points="${p}"/>`, Q=(d)=>`<path d="${d}"/>`, E=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+const C=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`, R=(x,y,w,h,r=12)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`, L=(x,y,a,b)=>`<path d="M${x} ${y} L${a} ${b}"/>`, P=(p)=>`<polygon points="${p}"/>`, Q=(d)=>`<path d="${d}"/>`, E=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
 function sceneArt(book,i){
  const base=[
   C(295,430,145)+R(250,530,90,90,10)+L(295,575,295,680)+L(220,680,370,680),
@@ -117,5 +117,8 @@ for(const book of books){
  fs.writeFileSync(path.join(BRIEFS,book.slug+".md"),brief(book));
  manifest.push({...book,language:"es",coverImage:"/images/covers/"+coverFile,scenes});
 }
+// Validate every SVG generated in this batch before PDF/site builds can consume it.
+const svgFiles=[...books.map(book=>path.join(COVERS,book.slug+".svg")),...books.flatMap(book=>book.scenes.map((_,i)=>path.join(OUT,book.slug+"-"+String(i+1).padStart(2,"0")+".svg")))];
+execFileSync("python3",["-c","import sys,xml.etree.ElementTree as ET; [ET.parse(p) for p in sys.argv[1:]]",...svgFiles],{stdio:"inherit"});
 const manifestPath=path.join(TMP,"spanish-discovery-books.json");fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2));
 execFileSync("python3",[path.join(ROOT,"scripts/build-accessible-pdfs.py"),manifestPath],{stdio:"inherit"});
