@@ -45,7 +45,7 @@ const structuredData = {
     <meta name="description" content={description} />
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
     <meta name="color-scheme" content="light" />
-    {noIndex && <meta name="robots" content="noindex,follow" />}
+    <meta name="robots" content={noIndex ? "noindex,follow" : "index,follow,max-image-preview:large"} />
     <link rel="canonical" href={canonical.href} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,7 +58,8 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={image} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />

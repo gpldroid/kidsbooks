@@ -27,17 +27,17 @@ jobs:
       - run: npm run validate
       - name: Validate PDF/UA-1 with veraPDF
         run: |
-          for book in pequenos-guardianes-del-bosque little-ocean-explorers mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde ritmos-y-sonidos puentes-y-grandes-construcciones atlas-de-tierra-y-mapas; do
+          for book in pequenos-guardianes-del-bosque little-ocean-explorers mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde ritmos-y-sonidos puentes-y-grandes-construcciones atlas-de-tierra-y-mapas mi-cuerpo-y-mis-sentidos aventura-en-el-oceano numeros-formas-y-patrones pequenos-inventores-robotica; do
             docker run --rm -v "$PWD:/data" ghcr.io/verapdf/cli:latest --flavour ua1 "/data/public/books/$book.pdf"
           done
       - run: npm test
       - run: npm run check
       - run: npm run build
-      - name: Create visual proof sheets for the six new books
+      - name: Create visual proof sheets for all generated books
         run: |
           set -euo pipefail
           mkdir -p .qa
-          for book in mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde ritmos-y-sonidos puentes-y-grandes-construcciones atlas-de-tierra-y-mapas; do
+          for book in mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde ritmos-y-sonidos puentes-y-grandes-construcciones atlas-de-tierra-y-mapas mi-cuerpo-y-mis-sentidos aventura-en-el-oceano numeros-formas-y-patrones pequenos-inventores-robotica; do
             mkdir -p ".qa/$book"
             pdftoppm -png -r 35 "public/books/$book.pdf" ".qa/$book/page"
             BOOK="$book" python3 - <<'PY'
@@ -71,6 +71,10 @@ jobs:
             public/books/ritmos-y-sonidos.pdf
             public/books/puentes-y-grandes-construcciones.pdf
             public/books/atlas-de-tierra-y-mapas.pdf
+            public/books/mi-cuerpo-y-mis-sentidos.pdf
+            public/books/aventura-en-el-oceano.pdf
+            public/books/numeros-formas-y-patrones.pdf
+            public/books/pequenos-inventores-robotica.pdf
             .qa/*-contact-sheet.jpg
             public/images/illustrations/*.svg
           if-no-files-found: error
