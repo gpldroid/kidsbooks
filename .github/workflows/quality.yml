@@ -33,7 +33,7 @@ jobs:
       - run: npm test
       - run: npm run check
       - run: npm run build
-      - name: Create visual proof sheets for the three new books
+      - name: Create visual proof sheets for the six new books
         run: |
           set -euo pipefail
           mkdir -p .qa
