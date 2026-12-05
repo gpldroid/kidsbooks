@@ -14,7 +14,8 @@ keywords:
 characters: []
 cover: "/images/covers/mis-primeros-vehiculos.svg"
 featured: false
-accessibilityTagged: false
+pdf: "/books/mis-primeros-vehiculos.pdf"
+accessibilityTagged: true
 draft: true
 publishedAt: "2026-12-05"
 ---
