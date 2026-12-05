@@ -44,7 +44,7 @@ function sceneArt(book,i){
 }
 function cover(book){
  const accent=book.color;
- return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200"><rect width="900" height="1200" fill="#f8fafc"/><rect x="35" y="35" width="830" height="1130" rx="44" fill="${accent}"/><circle cx="450" cy="560" r="270" fill="#fff" opacity=".96"/><g transform="translate(155 130)" fill="none" stroke="${accent}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">${sceneArt(book,0)}</g><text x="450" y="150" text-anchor="middle" font-family="sans-serif" font-size="58" font-weight="700" fill="#fff">${book.title}</text><text x="450" y="1060" text-anchor="middle" font-family="sans-serif" font-size="42" fill="#fff">Libro para colorear · ${book.age} años</text></svg>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200"><rect width="900" height="1200" fill="#f8fafc"/><rect x="35" y="35" width="830" height="1130" rx="44" fill="${accent}"/><circle cx="450" cy="560" r="270" fill="#fff" opacity=".96"/><g transform="translate(155 130)" fill="none" stroke="${accent}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">${sceneArt(book,0)}</g><text x="450" y="150" text-anchor="middle" font-family="sans-serif" font-size="46" font-weight="700" fill="#fff">${book.title}</text><text x="450" y="1060" text-anchor="middle" font-family="sans-serif" font-size="42" fill="#fff">Libro para colorear · ${book.age} años</text></svg>`;
 }
 function frontmatter(book){
  const keywords=[book.title.toLocaleLowerCase("es"),book.category.toLocaleLowerCase("es")+" para colorear","libro infantil para imprimir","actividades creativas en PDF"];
