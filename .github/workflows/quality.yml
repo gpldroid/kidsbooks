@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "feat/**"
+      - "fix/**"
 permissions:
   contents: read
 jobs:
@@ -17,7 +18,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libreoffice-writer poppler-utils locales
           sudo locale-gen en_US.UTF-8 es_ES.UTF-8
-          python3 -m pip install --user odfpy
+          python3 -m pip install --user odfpy pikepdf
       - uses: actions/setup-node@v4
         with:
           node-version: 22
