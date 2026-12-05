@@ -27,7 +27,7 @@ jobs:
       - run: npm run validate
       - name: Validate PDF/UA-1 with veraPDF
         run: |
-          for book in pequenos-guardianes-del-bosque little-ocean-explorers mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde ritmos-y-sonidos puentes-y-grandes-construcciones atlas-de-tierra-y-mapas mi-cuerpo-y-mis-sentidos aventura-en-el-oceano numeros-formas-y-patrones pequenos-inventores-robotica; do
+          for book in pequenos-guardianes-del-bosque little-ocean-explorers mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde ritmos-y-sonidos puentes-y-grandes-construcciones atlas-de-tierra-y-mapas mi-cuerpo-y-mis-sentidos aventura-en-el-oceano numeros-formas-y-patrones pequenos-inventores-robotica pandilla-del-bosque-para-colorear superheroes-de-barrio-para-colorear reinos-magicos-personajes-para-colorear personajes-fantasticos-detalle-para-colorear; do
             docker run --rm -v "$PWD:/data" ghcr.io/verapdf/cli:latest --flavour ua1 "/data/public/books/$book.pdf"
           done
       - run: npm test
@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .qa
-          for book in mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde ritmos-y-sonidos puentes-y-grandes-construcciones atlas-de-tierra-y-mapas mi-cuerpo-y-mis-sentidos aventura-en-el-oceano numeros-formas-y-patrones pequenos-inventores-robotica; do
+          for book in mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde ritmos-y-sonidos puentes-y-grandes-construcciones atlas-de-tierra-y-mapas mi-cuerpo-y-mis-sentidos aventura-en-el-oceano numeros-formas-y-patrones pequenos-inventores-robotica pandilla-del-bosque-para-colorear superheroes-de-barrio-para-colorear reinos-magicos-personajes-para-colorear personajes-fantasticos-detalle-para-colorear; do
             mkdir -p ".qa/$book"
             pdftoppm -png -r 35 "public/books/$book.pdf" ".qa/$book/page"
             BOOK="$book" python3 - <<'PY'
