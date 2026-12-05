@@ -75,6 +75,10 @@ jobs:
             public/books/aventura-en-el-oceano.pdf
             public/books/numeros-formas-y-patrones.pdf
             public/books/pequenos-inventores-robotica.pdf
+            public/books/pandilla-del-bosque-para-colorear.pdf
+            public/books/superheroes-de-barrio-para-colorear.pdf
+            public/books/reinos-magicos-personajes-para-colorear.pdf
+            public/books/personajes-fantasticos-detalle-para-colorear.pdf
             .qa/*-contact-sheet.jpg
             public/images/illustrations/*.svg
           if-no-files-found: error
