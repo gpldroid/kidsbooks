@@ -36,8 +36,9 @@ jobs:
         run: npm run validate
       - name: Validate PDF/UA-1 with veraPDF
         run: |
-          docker run --rm -v "$PWD:/data" ghcr.io/verapdf/cli:latest --flavour ua1 /data/public/books/pequenos-guardianes-del-bosque.pdf
-          docker run --rm -v "$PWD:/data" ghcr.io/verapdf/cli:latest --flavour ua1 /data/public/books/little-ocean-explorers.pdf
+          for book in pequenos-guardianes-del-bosque little-ocean-explorers mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde; do
+            docker run --rm -v "$PWD:/data" ghcr.io/verapdf/cli:latest --flavour ua1 "/data/public/books/$book.pdf"
+          done
       - name: Run tests
         run: npm test
       - name: Check Astro and TypeScript
@@ -69,8 +70,14 @@ jobs:
             "$SITE_URL/"
             "$SITE_URL/libros/pequenos-guardianes-del-bosque/"
             "$SITE_URL/libros/little-ocean-explorers/"
+            "$SITE_URL/libros/mis-primeros-vehiculos/"
+            "$SITE_URL/libros/aventura-entre-planetas/"
+            "$SITE_URL/libros/pequenas-ideas-planeta-verde/"
             "$SITE_URL/books/pequenos-guardianes-del-bosque.pdf"
             "$SITE_URL/books/little-ocean-explorers.pdf"
+            "$SITE_URL/books/mis-primeros-vehiculos.pdf"
+            "$SITE_URL/books/aventura-entre-planetas.pdf"
+            "$SITE_URL/books/pequenas-ideas-planeta-verde.pdf"
           )
           for url in "${urls[@]}"; do
             echo "Checking $url"
