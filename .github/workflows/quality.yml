@@ -26,8 +26,9 @@ jobs:
       - run: npm run validate
       - name: Validate PDF/UA-1 with veraPDF
         run: |
-          docker run --rm -v "$PWD:/data" ghcr.io/verapdf/cli:latest --flavour ua1 /data/public/books/pequenos-guardianes-del-bosque.pdf
-          docker run --rm -v "$PWD:/data" ghcr.io/verapdf/cli:latest --flavour ua1 /data/public/books/little-ocean-explorers.pdf
+          for book in pequenos-guardianes-del-bosque little-ocean-explorers mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde; do
+            docker run --rm -v "$PWD:/data" ghcr.io/verapdf/cli:latest --flavour ua1 "/data/public/books/$book.pdf"
+          done
       - run: npm test
       - run: npm run check
       - run: npm run build
