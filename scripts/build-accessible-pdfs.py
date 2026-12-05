@@ -106,7 +106,8 @@ def build_book(book):
     add_text(doc.text, "A Coloring Book · Ages 4–8" if book["language"] == "en" else "Libro para colorear · 4–8 años", "CoverSubtitle")
     cover_description = "Cover artwork for " + book["title"] + ", a children's coloring book."
     add_svg(doc, doc.text, ROOT / "public" / book["coverImage"].lstrip("/"),
-        book["title"] + " — cover illustration", cover_description)
+        book["title"] + " — cover illustration", cover_description,
+        width="15.5cm", height="21.7cm")
 
     # Page 2: welcome and reading guidance
     doc.text.addElement(P(stylename="PageStart"))
