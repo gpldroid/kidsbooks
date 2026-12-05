@@ -36,7 +36,7 @@ jobs:
         run: npm run validate
       - name: Validate PDF/UA-1 with veraPDF
         run: |
-          for book in pequenos-guardianes-del-bosque little-ocean-explorers mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde ritmos-y-sonidos puentes-y-grandes-construcciones atlas-de-tierra-y-mapas; do
+          for book in pequenos-guardianes-del-bosque little-ocean-explorers mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde ritmos-y-sonidos puentes-y-grandes-construcciones atlas-de-tierra-y-mapas mi-cuerpo-y-mis-sentidos aventura-en-el-oceano numeros-formas-y-patrones pequenos-inventores-robotica; do
             docker run --rm -v "$PWD:/data" ghcr.io/verapdf/cli:latest --flavour ua1 "/data/public/books/$book.pdf"
           done
       - name: Run tests
@@ -76,6 +76,10 @@ jobs:
             "$SITE_URL/libros/ritmos-y-sonidos/"
             "$SITE_URL/libros/puentes-y-grandes-construcciones/"
             "$SITE_URL/libros/atlas-de-tierra-y-mapas/"
+            "$SITE_URL/libros/mi-cuerpo-y-mis-sentidos/"
+            "$SITE_URL/libros/aventura-en-el-oceano/"
+            "$SITE_URL/libros/numeros-formas-y-patrones/"
+            "$SITE_URL/libros/pequenos-inventores-robotica/"
             "$SITE_URL/books/pequenos-guardianes-del-bosque.pdf"
             "$SITE_URL/books/little-ocean-explorers.pdf"
             "$SITE_URL/books/mis-primeros-vehiculos.pdf"
@@ -84,6 +88,10 @@ jobs:
             "$SITE_URL/books/ritmos-y-sonidos.pdf"
             "$SITE_URL/books/puentes-y-grandes-construcciones.pdf"
             "$SITE_URL/books/atlas-de-tierra-y-mapas.pdf"
+            "$SITE_URL/books/mi-cuerpo-y-mis-sentidos.pdf"
+            "$SITE_URL/books/aventura-en-el-oceano.pdf"
+            "$SITE_URL/books/numeros-formas-y-patrones.pdf"
+            "$SITE_URL/books/pequenos-inventores-robotica.pdf"
           )
           for url in "${urls[@]}"; do
             echo "Checking $url"
