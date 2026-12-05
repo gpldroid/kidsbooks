@@ -86,7 +86,7 @@ def build_book(book):
     doc.styles.addElement(centered)
     title_style = Style(name="CoverTitle", family="paragraph")
     title_style.addElement(ParagraphProperties(textalign="center", margintop="1.2cm", marginbottom="0.6cm"))
-    title_style.addElement(TextProperties(fontsize="25pt", fontweight="bold"))
+    title_style.addElement(TextProperties(fontsize=("18pt" if len(book["title"]) > 48 else "25pt"), fontweight="bold"))
     doc.styles.addElement(title_style)
     subtitle_style = Style(name="CoverSubtitle", family="paragraph")
     subtitle_style.addElement(ParagraphProperties(textalign="center", marginbottom="0.4cm"))
@@ -169,11 +169,12 @@ def build_book(book):
             check=True, capture_output=True, text=True).stdout
         back_text = subprocess.run(["pdftotext", "-f", "27", "-l", "27", str(destination), "-"],
             check=True, capture_output=True, text=True).stdout
-        if book["title"] not in cover_text:
+        normalize_text = lambda value: " ".join(value.split())
+        if normalize_text(book["title"]) not in normalize_text(cover_text):
             raise RuntimeError(f"{destination.name}: the title is not present on page 1.")
-        if book["welcomeTitle"] not in welcome_text:
+        if normalize_text(book["welcomeTitle"]) not in normalize_text(welcome_text):
             raise RuntimeError(f"{destination.name}: the welcome page is not page 2.")
-        if book["back"] not in back_text:
+        if normalize_text(book["back"]) not in normalize_text(back_text):
             raise RuntimeError(f"{destination.name}: the back page content is missing from page 27.")
 
         # The reverse side after each coloring illustration must contain no text.
