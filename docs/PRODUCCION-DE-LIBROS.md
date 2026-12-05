@@ -54,3 +54,8 @@ Cada libro contiene 12 escenas vectoriales SVG originales, portada, bienvenida, 
 | Personajes fantásticos: colección de arte para colorear | 12+ y adultos | Fantasía ornamental | personajes-fantasticos-detalle-para-colorear | 27 |
 
 Cada título incluye doce personajes o escenas vectoriales originales, portada, bienvenida, doce páginas protectoras en blanco y contraportada. Los trazos y la densidad de detalle se gradúan desde formas grandes para preescolar hasta patrones ornamentales para adolescentes y adultos. No se reproducen personajes, logotipos ni elementos protegidos de franquicias existentes.
+
+
+## Control de títulos largos en PDF
+
+La validación del texto extraído debe normalizar espacios y saltos de línea antes de comparar títulos, encabezados de bienvenida y contraportadas. Los motores de PDF pueden ajustar títulos largos en varias líneas; ese ajuste tipográfico no equivale a contenido ausente. La corrección no elimina las comprobaciones de página: la portada sigue verificándose en la página 1, la bienvenida en la 2 y la contraportada en la 27.
