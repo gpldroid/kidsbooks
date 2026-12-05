@@ -191,3 +191,8 @@ La generación actual basada en `pdf-lib` establece título e idioma, pero no cr
 - La validación automática del repositorio comprueba título e idioma, paginación y tamaño A4; no sustituye una auditoría PDF/UA.
 
 El despliegue público debe verificar por HTTP la página principal, cada ficha nueva y cada PDF descargable después de publicar.
+
+
+## Personajes originales y referencias culturales
+
+Los libros de personajes deben utilizar nombres, siluetas, vestuario, accesorios y composiciones creados para el proyecto. No deben reproducir personajes reconocibles, diseños característicos, logotipos ni elementos distintivos de franquicias protegidas sin autorización escrita que cubra reproducción, adaptación y distribución de los PDF y las ilustraciones. La referencia a géneros amplios (animales parlantes, superhéroes, fantasía, criaturas míticas) es admisible cuando la ejecución visual sea independiente.
