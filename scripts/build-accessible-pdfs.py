@@ -169,11 +169,14 @@ def build_book(book):
             check=True, capture_output=True, text=True).stdout
         back_text = subprocess.run(["pdftotext", "-f", "27", "-l", "27", str(destination), "-"],
             check=True, capture_output=True, text=True).stdout
-        if book["title"] not in cover_text:
+        # PDF text extraction may wrap a long title or sentence across lines.
+        # Compare normalized whitespace so visual line wrapping is not treated as missing content.
+        normalize_text = lambda value: " ".join(value.split())
+        if normalize_text(book["title"]) not in normalize_text(cover_text):
             raise RuntimeError(f"{destination.name}: the title is not present on page 1.")
-        if book["welcomeTitle"] not in welcome_text:
+        if normalize_text(book["welcomeTitle"]) not in normalize_text(welcome_text):
             raise RuntimeError(f"{destination.name}: the welcome page is not page 2.")
-        if book["back"] not in back_text:
+        if normalize_text(book["back"]) not in normalize_text(back_text):
             raise RuntimeError(f"{destination.name}: the back page content is missing from page 27.")
 
         # The reverse side after each coloring illustration must contain no text.
