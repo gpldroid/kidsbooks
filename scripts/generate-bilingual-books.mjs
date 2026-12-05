@@ -151,7 +151,7 @@ async function make(book){
  let p=pdf.addPage([W,H]);p.drawRectangle({x:0,y:0,width:W,height:H,color:rgb(.95,.98,.94)});p.drawRectangle({x:22,y:22,width:W-44,height:H-44,borderColor:rgb(.1,.3,.2),borderWidth:5});c(p,300,570,110);c(p,180,650,45);c(p,430,650,45);t(p,book.title,55,350,book.language==="es"?29:36,bold,rgb(.08,.28,.17));t(p,book.language==="es"?"Libro para colorear · 4–8 años":"A Coloring Book · Ages 4–8",95,300,16,bold,rgb(.1,.3,.2));t(p,"12 original coloring scenes",165,95,14,bold,rgb(.1,.3,.2));
  p=pdf.addPage([W,H]);t(p,book.welcomeTitle,55,700,25,bold);t(p,book.welcome,55,620,17,regular);t(p,book.language==="es"?"¡Que empiece la aventura!":"Let the adventure begin!",55,470,18,bold);
  for(let i=0;i<book.scenes.length;i++){p=pdf.addPage([W,H]);drawColoringPageFrame(p);scene(p,i,book.language==="en");pdf.addPage([W,H]);}
- p=pdf.addPage([W,H]);t(p,book.back,65,430,20,bold);t(p,book.title,65,385,18,bold);pdf.setTitle(book.title);pdf.setAuthor("KidsBooks");pdf.setSubject("Original children's coloring book");
+ p=pdf.addPage([W,H]);t(p,book.back,65,430,20,bold);t(p,book.title,65,385,18,bold);pdf.setTitle(book.title,{showInWindowTitleBar:true});pdf.setLanguage(book.language==="es"?"es-ES":"en-US");pdf.setAuthor("KidsBooks");pdf.setSubject("Original children's coloring book");
  fs.writeFileSync(path.join(ROOT,"public/books",book.slug+".pdf"),await pdf.save());console.log("Generated "+book.slug+".pdf: "+pdf.getPageCount()+" A4 pages");
 }
 fs.mkdirSync(path.join(ROOT,"public/books"),{recursive:true});for(const b of books)await make(b);

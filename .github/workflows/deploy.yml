@@ -50,3 +50,31 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify public pages and PDF downloads
+        env:
+          SITE_URL: https://gpldroid.github.io/kidsbooks
+        run: |
+          set -euo pipefail
+          urls=(
+            "$SITE_URL/"
+            "$SITE_URL/libros/pequenos-guardianes-del-bosque/"
+            "$SITE_URL/libros/little-ocean-explorers/"
+            "$SITE_URL/books/pequenos-guardianes-del-bosque.pdf"
+            "$SITE_URL/books/little-ocean-explorers.pdf"
+          )
+          for url in "${urls[@]}"; do
+            echo "Checking $url"
+            success=false
+            for attempt in {1..10}; do
+              if curl --fail --silent --show-error --location --output /dev/null "$url"; then
+                success=true
+                break
+              fi
+              echo "Attempt $attempt failed; retrying in 15 seconds."
+              sleep 15
+            done
+            if [ "$success" != true ]; then
+              echo "::error::Public URL did not become available: $url"
+              exit 1
+            fi
+          done

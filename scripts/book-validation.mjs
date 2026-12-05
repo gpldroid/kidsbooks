@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
-import { PDFDocument } from "pdf-lib";
+import { PDFDocument, PDFName } from "pdf-lib";
 
 const ROOT = process.cwd();
 const BOOKS_DIR = path.join(ROOT, "src/content/books");
@@ -105,6 +105,10 @@ export async function validatePdfPageCount(pdfPath, expectedPages) {
     const document = await PDFDocument.load(bytes, { updateMetadata: false });
     const actualPages = document.getPageCount();
     const errors = [];
+    if (!document.getTitle()?.trim()) errors.push(`PDF ${pdfPath}: falta el título en los metadatos del documento.`);
+    const languageEntry = document.catalog.get(PDFName.of("Lang"));
+    const documentLanguage = languageEntry && typeof languageEntry.decodeText === "function" ? languageEntry.decodeText() : "";
+    if (!documentLanguage) errors.push(`PDF ${pdfPath}: falta el idioma principal (/Lang) en el catálogo del documento.`
     if (actualPages !== expectedPages) {
       errors.push(`PDF ${pdfPath}: pages declara ${expectedPages}, pero el archivo contiene ${actualPages} páginas.`);
     }
