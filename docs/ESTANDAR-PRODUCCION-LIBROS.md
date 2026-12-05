@@ -177,3 +177,17 @@ Tras desplegar, abrir la ficha pública y descargar el PDF desde GitHub Pages. L
 ## 12. Excepciones y versiones
 
 Toda excepción de tamaño, orientación, secuencia, idioma o páginas protectoras debe justificarse y aprobarse en el brief antes del diseño. Registrar fecha, responsable de revisión, incidencias resueltas, commit de publicación y URL final. Cada actualización vuelve a pasar por todo el control de calidad.
+
+
+## 13. Accesibilidad documental y Tagged PDF
+
+Cada PDF debe incluir un título documental y un idioma principal (`es-ES` o `en-US`). Estos metadatos ayudan a los lectores y tecnologías de asistencia a identificar el documento, pero **no convierten el archivo en Tagged PDF ni demuestran conformidad PDF/UA**.
+
+La generación actual basada en `pdf-lib` establece título e idioma, pero no crea todavía un árbol de estructura semántica ni un orden de lectura etiquetado. Por tanto:
+
+- No declarar estos archivos como accesibles para lectores de pantalla ni conformes con PDF/UA.
+- Mantener el estado de Tagged PDF como pendiente hasta que exista una estructura semántica real.
+- Antes de certificar: etiquetar títulos y texto informativo, marcar ilustraciones puramente decorativas como artefactos, definir el orden de lectura, validar el idioma y los metadatos, ejecutar veraPDF u otra herramienta PDF/UA y realizar una prueba manual con lector de pantalla.
+- La validación automática del repositorio comprueba título e idioma, paginación y tamaño A4; no sustituye una auditoría PDF/UA.
+
+El despliegue público debe verificar por HTTP la página principal, cada ficha nueva y cada PDF descargable después de publicar.

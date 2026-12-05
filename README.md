@@ -31,7 +31,7 @@ Consulta [el historial de GitHub Actions](https://github.com/gpldroid/kidsbooks/
 - Diseño responsive, iconos SVG, foco visible y soporte para `prefers-reduced-motion`.
 - Enlaces para compartir y controles de desplazamiento.
 - Sitemap XML y robots.txt.
-- Validación de metadatos, rutas seguras, existencia de recursos, número de páginas y dimensiones A4 de los PDF.
+- Validación de metadatos de título e idioma principal del PDF, rutas seguras, existencia de recursos, número de páginas y dimensiones A4.
 - Pruebas automatizadas con el test runner integrado de Node.js.
 - GitHub Actions valida, comprueba, construye y despliega el sitio.
 
@@ -138,6 +138,14 @@ No agregues campos al Markdown sin actualizar primero el esquema y el validador 
 - **Little Ocean Explorers** — inglés, ages 4–8, 12 original scenes, 27 A4 pages.
 
 Los briefs editoriales están en docs/briefs/. Los PDFs se generan de forma reproducible desde scripts/generate-bilingual-books.mjs.
+
+## Accesibilidad de los PDF
+
+Los generadores actuales incorporan título documental, idioma principal (`es-ES` o `en-US`) y preferencia para mostrar el título en el visor. La validación comprueba que estos metadatos existan.
+
+**Estado conocido:** los PDF de esta colección todavía no son Tagged PDF ni están certificados como PDF/UA. Los metadatos de idioma no equivalen a etiquetas estructurales. No se debe declarar compatibilidad completa con lectores de pantalla hasta generar una estructura semántica, definir el orden de lectura y los textos alternativos o artefactos decorativos, y superar una validación PDF/UA automatizada y una prueba manual con lector de pantalla.
+
+El workflow de GitHub Pages comprueba después del despliegue que la página principal, las dos fichas bilingües y ambos PDF respondan correctamente mediante HTTP.
 
 ## Libro publicado de referencia
 

@@ -52,6 +52,8 @@ test("verifica el número real de páginas del PDF", async () => {
   const pdfPath = path.join(directory, "sample.pdf");
   try {
     const pdf = await PDFDocument.create();
+    pdf.setTitle("Sample book");
+    pdf.setLanguage("en-US");
     pdf.addPage();
     pdf.addPage();
     await fs.promises.writeFile(pdfPath, await pdf.save());
@@ -67,6 +69,8 @@ test("rechaza páginas que no sean A4 vertical", async () => {
   const pdfPath = path.join(directory, "letter.pdf");
   try {
     const pdf = await PDFDocument.create();
+    pdf.setTitle("Sample book");
+    pdf.setLanguage("en-US");
     pdf.addPage([612, 792]);
     await fs.promises.writeFile(pdfPath, await pdf.save());
     const errors = await validatePdfPageCount(pdfPath, 1);
@@ -82,6 +86,22 @@ test("detecta PDF corrupto o ilegible", async () => {
   try {
     await fs.promises.writeFile(pdfPath, "not a PDF");
     assert.ok((await validatePdfPageCount(pdfPath, 1))[0].includes("no se pudo leer"));
+  } finally {
+    await fs.promises.rm(directory, { recursive: true, force: true });
+  }
+});
+
+
+test("detecta metadatos de accesibilidad documental ausentes", async () => {
+  const directory = await fs.promises.mkdtemp(path.join(os.tmpdir(), "kidsbooks-pdf-metadata-"));
+  const pdfPath = path.join(directory, "missing-metadata.pdf");
+  try {
+    const pdf = await PDFDocument.create();
+    pdf.addPage();
+    await fs.promises.writeFile(pdfPath, await pdf.save());
+    const errors = await validatePdfPageCount(pdfPath, 1);
+    assert.ok(errors.some((error) => error.includes("falta el título")));
+    assert.ok(errors.some((error) => error.includes("falta el idioma principal")));
   } finally {
     await fs.promises.rm(directory, { recursive: true, force: true });
   }
