@@ -10,9 +10,10 @@ Biblioteca estática y gratuita de libros infantiles para colorear, descargar e 
 
 El proyecto está configurado para publicar desde el mismo repositorio en GitHub Pages y Vercel, con rutas base independientes.
 
-- **Vercel:** último deployment de producción verificado como `READY`; publica desde `/`.
-- **GitHub Pages:** workflow de build y deploy verificado como `success`; publica bajo `/kidsbooks/`.
-- **Validaciones del último workflow:** instalación, validación del contenido y PDF, pruebas, Astro/TypeScript, build, carga del artefacto y despliegue de Pages completados correctamente.
+- **GitHub Pages:** despliegue del 5 de diciembre de 2026 completado correctamente bajo `/kidsbooks/` (workflow run 193).
+- **PDF bilingües:** ambos archivos publicados son Tagged PDF, tienen 27 páginas A4 y superaron la validación automatizada veraPDF PDF/UA-1.
+- **Validaciones:** generación y validación de libros, veraPDF, pruebas Node.js, Astro/TypeScript, build, carga del artefacto y verificación HTTP posterior al despliegue completados correctamente.
+- **Vercel:** la URL está configurada como destino adicional; su estado no forma parte de la verificación de este despliegue de GitHub Pages.
 
 Consulta [el historial de GitHub Actions](https://github.com/gpldroid/kidsbooks/actions) y el [proyecto de Vercel](https://vercel.com/nativeapp/kidsbooks) para revisar ejecuciones posteriores.
 
@@ -31,7 +32,8 @@ Consulta [el historial de GitHub Actions](https://github.com/gpldroid/kidsbooks/
 - Diseño responsive, iconos SVG, foco visible y soporte para `prefers-reduced-motion`.
 - Enlaces para compartir y controles de desplazamiento.
 - Sitemap XML y robots.txt.
-- Validación de metadatos de título e idioma principal del PDF, rutas seguras, existencia de recursos, número de páginas y dimensiones A4.
+- Generación de PDF etiquetados mediante LibreOffice/ODF, con idioma documental y textos alternativos de las 13 figuras (portada y 12 escenas).
+- Validación automatizada de estructura Tagged PDF, metadatos, rutas seguras, recursos, número de páginas y dimensiones A4; veraPDF ejecuta el perfil PDF/UA-1 en CI.
 - Pruebas automatizadas con el test runner integrado de Node.js.
 - GitHub Actions valida, comprueba, construye y despliega el sitio.
 
@@ -63,7 +65,8 @@ En desarrollo local, Astro utiliza normalmente `http://localhost:4321/`. El pref
 | `npm run build` | Genera el sitio estático en `dist/` |
 | `npm run preview` | Sirve localmente el último build |
 | `npm run check` | Comprueba Astro y TypeScript |
-| `npm run validate` | Valida metadatos, rutas, archivos y PDF |
+| `npm run validate` | Genera y valida metadatos, rutas, archivos y PDF |
+| `python3 scripts/build-accessible-pdfs.py` | Generador interno de PDF etiquetados; requiere LibreOffice, `odfpy` y `pikepdf` |
 | `npm test` | Ejecuta las pruebas automatizadas |
 
 Antes de integrar cambios, ejecuta:
@@ -141,9 +144,11 @@ Los briefs editoriales están en docs/briefs/. Los PDFs se generan de forma repr
 
 ## Accesibilidad de los PDF
 
-Los generadores actuales incorporan título documental, idioma principal (`es-ES` o `en-US`) y preferencia para mostrar el título en el visor. La validación comprueba que estos metadatos existan.
+Los libros **Pequeños Guardianes del Bosque** y **Little Ocean Explorers** se generan como Tagged PDF mediante LibreOffice a partir de documentos ODF estructurados. Incluyen título e idioma documental (`es-ES` o `en-US`) y textos alternativos en los elementos `Figure` para la portada y las doce ilustraciones.
 
-**Estado conocido:** los PDF de esta colección todavía no son Tagged PDF ni están certificados como PDF/UA. Los metadatos de idioma no equivalen a etiquetas estructurales. No se debe declarar compatibilidad completa con lectores de pantalla hasta generar una estructura semántica, definir el orden de lectura y los textos alternativos o artefactos decorativos, y superar una validación PDF/UA automatizada y una prueba manual con lector de pantalla.
+**Validación automatizada completada:** ambos PDF superaron veraPDF con el perfil PDF/UA-1 en GitHub Actions. También se inspeccionó el artefacto final publicado: cada archivo informa `Tagged: yes`, contiene 27 páginas y utiliza tamaño A4.
+
+**Límite de la verificación:** la validación automática no sustituye una revisión humana del orden de lectura ni una prueba real con lector de pantalla. No se declara completada esa prueba manual hasta ejecutarla.
 
 El workflow de GitHub Pages comprueba después del despliegue que la página principal, las dos fichas bilingües y ambos PDF respondan correctamente mediante HTTP.
 
