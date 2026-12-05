@@ -2,8 +2,9 @@
 """Build semantically structured, tagged A4 PDFs from ODF documents."""
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
+import pikepdf
 from odf.opendocument import OpenDocumentText
-from odf.style import Style, MasterPage, PageLayout, PageLayoutProperties, ParagraphProperties, TextProperties, GraphicProperties
+from odf.style import Style, MasterPage, PageLayout, PageLayoutProperties, ParagraphProperties, TextProperties
 from odf.text import P, H
 from odf.draw import Frame, Image
 from odf.svg import Title as SvgTitle, Desc as SvgDesc
@@ -33,6 +34,38 @@ def add_svg(doc, parent, image_path, title, description, width="18cm", height="2
     p = P()
     p.addElement(frame)
     parent.addElement(p)
+
+def apply_figure_alternatives(pdf_path, descriptions):
+    """Write ODF figure descriptions into PDF structure elements as /Alt."""
+    with pikepdf.open(pdf_path, allow_overwriting_input=True) as pdf:
+        struct_root = pdf.Root.get("/StructTreeRoot")
+        if struct_root is None:
+            raise RuntimeError(f"{pdf_path.name}: missing PDF structure tree")
+
+        found = 0
+        def visit(node):
+            nonlocal found
+            if isinstance(node, pikepdf.Array):
+                for child in node:
+                    visit(child)
+                return
+            if not isinstance(node, pikepdf.Dictionary):
+                return
+            if node.get("/S") == pikepdf.Name("/Figure"):
+                if found >= len(descriptions):
+                    raise RuntimeError(f"{pdf_path.name}: more Figure tags than supplied descriptions")
+                node["/Alt"] = pikepdf.String(descriptions[found])
+                found += 1
+            kids = node.get("/K")
+            if kids is not None:
+                visit(kids)
+
+        visit(struct_root.get("/K"))
+        if found != len(descriptions):
+            raise RuntimeError(
+                f"{pdf_path.name}: expected {len(descriptions)} Figure tags, found {found}"
+            )
+        pdf.save(pdf_path)
 
 def build_book(book):
     doc = OpenDocumentText()
@@ -71,9 +104,9 @@ def build_book(book):
     p.addText(book["title"])
     doc.text.addElement(p)
     add_text(doc.text, "A Coloring Book · Ages 4–8" if book["language"] == "en" else "Libro para colorear · 4–8 años", "CoverSubtitle")
+    cover_description = "Cover artwork for " + book["title"] + ", a children's coloring book."
     add_svg(doc, doc.text, ROOT / "public" / book["coverImage"].lstrip("/"),
-        book["title"] + " — cover illustration",
-        "Cover artwork for " + book["title"] + ", a children's coloring book.")
+        book["title"] + " — cover illustration", cover_description)
 
     # Page 2: welcome and reading guidance
     doc.text.addElement(P(stylename="PageStart"))
@@ -82,11 +115,10 @@ def build_book(book):
     add_text(doc.text, "Choose your favorite colors and enjoy each picture." if book["language"] == "en" else "Elige tus colores favoritos y disfruta de cada dibujo.")
 
     # Pages 3–26: twelve illustrations and twelve intentionally blank reverse sides
-    for index, scene in enumerate(book["scenes"], start=1):
+    for scene in book["scenes"]:
         doc.text.addElement(P(stylename="PageStart"))
         add_svg(doc, doc.text, ROOT / "public" / scene["image"].lstrip("/"),
             scene["title"], scene["description"])
-        # The next page break deliberately leaves this reverse side blank.
         doc.text.addElement(P(stylename="PageStart"))
 
     # Page 27: back page
@@ -95,30 +127,36 @@ def build_book(book):
     add_text(doc.text, "12 original coloring illustrations · A4 portrait · KidsBooks", "Centered")
 
     out_dir = Path(tempfile.mkdtemp(prefix="kidsbooks-odt-"))
-    odt_path = out_dir / (book["slug"] + ".odt")
-    doc.save(str(odt_path))
-    env = os.environ.copy()
-    locale = "en_US.UTF-8" if book["language"] == "en" else "es_ES.UTF-8"
-    env["LANG"] = locale
-    env["LC_ALL"] = locale
-    subprocess.run(["libreoffice", "--headless", "--convert-to",
-        'pdf:writer_pdf_Export:{"PDFUACompliance":{"type":"boolean","value":"true"},"UseTaggedPDF":{"type":"boolean","value":"true"}}',
-        "--outdir", str(out_dir), str(odt_path)], check=True, capture_output=True, text=True, env=env)
-    generated = out_dir / (book["slug"] + ".pdf")
-    if not generated.exists():
-        raise RuntimeError("LibreOffice did not create " + str(generated))
-    PDF_DIR.mkdir(parents=True, exist_ok=True)
-    destination = PDF_DIR / (book["slug"] + ".pdf")
-    shutil.copy2(generated, destination)
-    info = subprocess.run(["pdfinfo", str(destination)], check=True, capture_output=True, text=True).stdout
-    required = ["Tagged:          yes", "Pages:           27", "Page size:"]
-    for marker in required:
-        if marker not in info:
-            raise RuntimeError(f"{destination.name} failed PDF accessibility/page checks: missing {marker!r}\n{info}")
-    if "Title:           " not in info or book["title"] not in info:
-        raise RuntimeError(f"{destination.name} is missing its document title metadata.")
-    print(f"Generated tagged PDF/UA export: {destination.name} (27 A4 pages)")
-    shutil.rmtree(out_dir, ignore_errors=True)
+    try:
+        odt_path = out_dir / (book["slug"] + ".odt")
+        doc.save(str(odt_path))
+        env = os.environ.copy()
+        locale = "en_US.UTF-8" if book["language"] == "en" else "es_ES.UTF-8"
+        env["LANG"] = locale
+        env["LC_ALL"] = locale
+        subprocess.run(["libreoffice", "--headless", "--convert-to",
+            'pdf:writer_pdf_Export:{"PDFUACompliance":{"type":"boolean","value":"true"},"UseTaggedPDF":{"type":"boolean","value":"true"}}',
+            "--outdir", str(out_dir), str(odt_path)], check=True, capture_output=True, text=True, env=env)
+        generated = out_dir / (book["slug"] + ".pdf")
+        if not generated.exists():
+            raise RuntimeError("LibreOffice did not create " + str(generated))
+        PDF_DIR.mkdir(parents=True, exist_ok=True)
+        destination = PDF_DIR / (book["slug"] + ".pdf")
+        shutil.copy2(generated, destination)
+
+        figure_descriptions = [cover_description] + [scene["description"] for scene in book["scenes"]]
+        apply_figure_alternatives(destination, figure_descriptions)
+
+        info = subprocess.run(["pdfinfo", str(destination)], check=True, capture_output=True, text=True).stdout
+        required = ["Tagged:          yes", "Pages:           27", "Page size:"]
+        for marker in required:
+            if marker not in info:
+                raise RuntimeError(f"{destination.name} failed PDF accessibility/page checks: missing {marker!r}\n{info}")
+        if "Title:           " not in info or book["title"] not in info:
+            raise RuntimeError(f"{destination.name} is missing its document title metadata.")
+        print(f"Generated tagged PDF with figure alternatives: {destination.name} (27 A4 pages)")
+    finally:
+        shutil.rmtree(out_dir, ignore_errors=True)
 
 def main():
     manifest = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
