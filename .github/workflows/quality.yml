@@ -4,8 +4,9 @@ on:
   push:
     branches:
       - main
-      - "feat/**"
-      - "fix/**"
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
