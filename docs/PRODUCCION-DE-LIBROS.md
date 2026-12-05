@@ -42,3 +42,15 @@ Se incorporan tres libros españoles adicionales sin repetir los temas de transp
 | Atlas de la Tierra y los mapas | 8–10 | Geografía | atlas-de-tierra-y-mapas | 27 |
 
 Cada libro contiene 12 escenas vectoriales SVG originales, portada, bienvenida, 12 reversos protectores y contraportada. `scripts/generate-discovery-books.mjs` produce las fichas, briefs, ilustraciones, portadas y manifiesto PDF; el generador está integrado en `npm run generate:books`. La publicación requiere que CI valide cada nuevo PDF con veraPDF PDF/UA-1 y que GitHub Pages compruebe las seis nuevas rutas de ficha y descarga.
+
+
+## Nueva entrega — personajes originales para distintas edades
+
+| Título | Edad | Tema | Slug | Páginas |
+|---|---:|---|---|---:|
+| La pandilla del bosque: amigos para colorear | 3–5 | Animales originales | pandilla-del-bosque-para-colorear | 27 |
+| Superhéroes del barrio: colorea y ayuda | 6–8 | Héroes cotidianos originales | superheroes-de-barrio-para-colorear | 27 |
+| Reinos mágicos: dragones, hadas y aventuras | 9–12 | Fantasía original | reinos-magicos-personajes-para-colorear | 27 |
+| Personajes fantásticos: colección de arte para colorear | 12+ y adultos | Fantasía ornamental | personajes-fantasticos-detalle-para-colorear | 27 |
+
+Cada título incluye doce personajes o escenas vectoriales originales, portada, bienvenida, doce páginas protectoras en blanco y contraportada. Los trazos y la densidad de detalle se gradúan desde formas grandes para preescolar hasta patrones ornamentales para adolescentes y adultos. No se reproducen personajes, logotipos ni elementos protegidos de franquicias existentes.

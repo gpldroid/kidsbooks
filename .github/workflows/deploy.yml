@@ -80,6 +80,10 @@ jobs:
             "$SITE_URL/libros/aventura-en-el-oceano/"
             "$SITE_URL/libros/numeros-formas-y-patrones/"
             "$SITE_URL/libros/pequenos-inventores-robotica/"
+            "$SITE_URL/libros/pandilla-del-bosque-para-colorear/"
+            "$SITE_URL/libros/superheroes-de-barrio-para-colorear/"
+            "$SITE_URL/libros/reinos-magicos-personajes-para-colorear/"
+            "$SITE_URL/libros/personajes-fantasticos-detalle-para-colorear/"
             "$SITE_URL/books/pequenos-guardianes-del-bosque.pdf"
             "$SITE_URL/books/little-ocean-explorers.pdf"
             "$SITE_URL/books/mis-primeros-vehiculos.pdf"
@@ -92,6 +96,10 @@ jobs:
             "$SITE_URL/books/aventura-en-el-oceano.pdf"
             "$SITE_URL/books/numeros-formas-y-patrones.pdf"
             "$SITE_URL/books/pequenos-inventores-robotica.pdf"
+            "$SITE_URL/books/pandilla-del-bosque-para-colorear.pdf"
+            "$SITE_URL/books/superheroes-de-barrio-para-colorear.pdf"
+            "$SITE_URL/books/reinos-magicos-personajes-para-colorear.pdf"
+            "$SITE_URL/books/personajes-fantasticos-detalle-para-colorear.pdf"
           )
           for url in "${urls[@]}"; do
             echo "Checking $url"
