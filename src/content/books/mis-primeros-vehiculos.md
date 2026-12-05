@@ -16,7 +16,7 @@ cover: "/images/covers/mis-primeros-vehiculos.svg"
 featured: false
 pdf: "/books/mis-primeros-vehiculos.pdf"
 accessibilityTagged: true
-draft: true
+draft: false
 publishedAt: "2026-12-05"
 ---
 

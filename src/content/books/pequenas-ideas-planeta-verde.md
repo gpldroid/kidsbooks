@@ -16,7 +16,7 @@ cover: "/images/covers/pequenas-ideas-planeta-verde.svg"
 featured: false
 pdf: "/books/pequenas-ideas-planeta-verde.pdf"
 accessibilityTagged: true
-draft: true
+draft: false
 publishedAt: "2026-12-05"
 ---
 

@@ -19,9 +19,9 @@ Cada título usa la secuencia estándar: portada, bienvenida, 12 ilustraciones c
 ## Estado por etapa
 - Etapa 1: auditoría de catálogo y selección de tres títulos completadas.
 - Etapa 2: briefs con mapa explícito de las 27 páginas por título preparados.
-- Etapa 3: tres portadas SVG originales añadidas como primeras maquetas; ilustraciones interiores aún no producidas. Adobe connector no está disponible en esta sesión; Canva está conectado pero no se ha usado para exportar recursos al repositorio. Los SVG son editables y no incorporan recursos de terceros.
-- Etapa 4: fichas Markdown creadas como borradores. PDF no generado aún; no se ha establecido `accessibilityTagged: true`.
-- Etapa 5: pendiente de producir interiores, exportar PDF, revisar visualmente las 27 páginas de cada título y ejecutar la suite completa.
+- Etapa 3: tres portadas SVG originales y 36 ilustraciones interiores SVG generadas; el generador utiliza contornos de 10, 6.2 y 4.8 unidades para diferenciar la complejidad visual de 3–4, 6–8 y 8–10 años. No se incorporan recursos de terceros.
+- Etapa 4: tres PDF generados mediante LibreOffice/ODF, con 27 páginas A4 cada uno, 12 ilustraciones y reversos protectores. Se incorporaron las rutas PDF y el indicador de etiquetado en las fichas.
+- Etapa 5: `npm run validate`, `npm test`, `npm run check` y `npm run build` completados correctamente en GitHub Actions. Los cinco libros de la colección superaron veraPDF PDF/UA-1. La inspección visual humana de las 27 páginas y la prueba manual con lector de pantalla siguen siendo controles editoriales pendientes.
 
 ## Criterio de promoción
 No cambiar `draft: true` ni añadir una ruta `pdf` hasta que exista un PDF válido de 27 páginas A4, reversos protectores vacíos, revisión de portada e interiores, validación técnica y comprobación de derechos. La etiqueta de accesibilidad solo se activa tras verificar la estructura real del Tagged PDF.
