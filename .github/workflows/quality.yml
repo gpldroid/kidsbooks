@@ -71,3 +71,4 @@ jobs:
             .qa/*-contact-sheet.jpg
             public/images/illustrations/*.svg
           if-no-files-found: error
+          include-hidden-files: true
