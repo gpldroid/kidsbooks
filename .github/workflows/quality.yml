@@ -33,3 +33,41 @@ jobs:
       - run: npm test
       - run: npm run check
       - run: npm run build
+      - name: Create visual proof sheets for the three new books
+        run: |
+          set -euo pipefail
+          mkdir -p .qa
+          for book in mis-primeros-vehiculos aventura-entre-planetas pequenas-ideas-planeta-verde; do
+            mkdir -p ".qa/$book"
+            pdftoppm -png -r 35 "public/books/$book.pdf" ".qa/$book/page"
+            BOOK="$book" python3 - <<'PY'
+          import os, glob
+          from PIL import Image, ImageDraw
+          slug = os.environ["BOOK"]
+          files = sorted(glob.glob(f".qa/{slug}/page-*.png"))
+          thumbs = []
+          for number, filename in enumerate(files, 1):
+              im = Image.open(filename).convert("RGB")
+              im.thumbnail((170, 240))
+              tile = Image.new("RGB", (190, 270), "white")
+              tile.paste(im, ((190-im.width)//2, 8))
+              ImageDraw.Draw(tile).text((8, 250), f"Page {number}", fill="black")
+              thumbs.append(tile)
+          sheet = Image.new("RGB", (950, 1620), "#dddddd")
+          for index, tile in enumerate(thumbs):
+              sheet.paste(tile, ((index%5)*190, (index//5)*270))
+          sheet.save(f".qa/{slug}-contact-sheet.jpg", quality=88)
+          assert len(files) == 27, f"{slug}: expected 27 pages, got {len(files)}"
+          PY
+          done
+      - name: Upload release and visual QA artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kidsbooks-spanish-release-proof
+          path: |
+            public/books/mis-primeros-vehiculos.pdf
+            public/books/aventura-entre-planetas.pdf
+            public/books/pequenas-ideas-planeta-verde.pdf
+            .qa/*-contact-sheet.jpg
+            public/images/illustrations/*.svg
+          if-no-files-found: error
