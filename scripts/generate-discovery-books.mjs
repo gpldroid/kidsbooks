@@ -18,6 +18,12 @@ const books = [
  {slug:"aventura-en-el-oceano",title:"Aventura en el océano",age:"4-6",category:"Océanos",stroke:7.1,level:1,color:"#0284c7",welcomeTitle:"¡Bajo el mar!",welcome:"Nada entre peces, tortugas y corales. Descubre la vida marina con dibujos amplios y fáciles de colorear.",back:"El océano es un hogar que todos debemos cuidar.",goal:"Reconocer animales y hábitats marinos y fomentar el cuidado del océano.",scenes:["Tortuga marina","Delfín saltarín","Ballena gigante","Pulpo de ocho brazos","Caballito de mar","Pez payaso y anémona","Estrella de mar","Cangrejo de playa","Medusa flotante","Arrecife de coral","Submarino explorador","Playa limpia y océano sano"] },
  {slug:"numeros-formas-y-patrones",title:"Números, formas y patrones",age:"6-8",category:"Matemáticas",stroke:5.6,level:2,color:"#7c3aed",welcomeTitle:"¡Juega con las matemáticas!",welcome:"Cuenta, compara y descubre figuras geométricas. Cada página convierte los números y las formas en un reto visual.",back:"Las matemáticas están en todas partes: observa, cuenta y crea.",goal:"Practicar conteo, reconocimiento de formas, simetría y patrones visuales con actividades ilustradas.",scenes:["Contamos del uno al diez","Círculos, cuadrados y triángulos","Rectángulos en la ciudad","Estrellas y simetría","Patrones que se repiten","Suma con frutas","Resta con globos","Figuras dentro de figuras","Laberinto de números","Construcción con bloques","Mitades y formas simétricas","Diseña tu propio mosaico"] },
  {slug:"pequenos-inventores-robotica",title:"Pequeños inventores: robots y tecnología",age:"8-10",category:"Robótica",stroke:4.6,level:3,color:"#0f766e",welcomeTitle:"¡Imagina, diseña e inventa!",welcome:"Explora robots, sensores, engranajes y circuitos. Observa cómo las ideas se convierten en máquinas que ayudan a las personas.",back:"Una buena invención empieza con una pregunta y mucha curiosidad.",goal:"Introducir conceptos básicos de robótica, sensores, mecanismos y pensamiento computacional sin requerir dispositivos.",scenes:["Robot ayudante en casa","Brazo robótico articulado","Ruedas y engranajes","Sensor que detecta obstáculos","Circuito eléctrico sencillo","Robot explorador del espacio","Dron y sus hélices","Mano mecánica","Semáforo programable","Laberinto de instrucciones","Máquina que recicla","Diseña tu propio robot"] }
+
+ {slug:"pandilla-del-bosque-para-colorear",title:"La pandilla del bosque: amigos para colorear",age:"3-5",category:"Amigos del bosque",stroke:8.0,level:1,color:"#16a34a",welcomeTitle:"¡Hola, amigos del bosque!",welcome:"Conoce animales simpáticos del bosque. Los dibujos tienen formas grandes y líneas claras para que los más pequeños disfruten coloreando.",back:"Cada amigo del bosque tiene algo especial. ¡Sigue creando!",goal:"Reconocer animales del bosque y desarrollar la coordinación motriz mediante personajes originales de formas amplias y sencillas.",scenes:["Osito con una gran sonrisa","Zorrito entre hojas grandes","Búho de ojos redondos","Conejita junto a una zanahoria","Gatito explorador","Tortuga con caparazón sencillo","Ranita sobre una hoja","Erizo con púas redondeadas","Mapache curioso","Ciervo joven del bosque","Pingüino con bufanda","La pandilla reunida en el claro"]},
+ {slug:"superheroes-de-barrio-para-colorear",title:"Superhéroes del barrio: colorea y ayuda",age:"6-8",category:"Héroes cotidianos",stroke:6.0,level:2,color:"#2563eb",welcomeTitle:"¡El barrio necesita tus ideas!",welcome:"Acompaña a un equipo de héroes originales que resuelven problemas ayudando a sus vecinos, cuidando la ciudad y trabajando en equipo.",back:"La mejor superhabilidad es ayudar a los demás.",goal:"Fomentar la cooperación, la creatividad y la resolución pacífica de problemas mediante superhéroes originales y situaciones cotidianas.",scenes:["Capitana Brisa con capa al viento","Rayo Azul arregla una farola","La inventora Turbo crea un vehículo","Guardián Verde planta árboles","Doctora Nube ayuda a un cachorro","Equipo rescata un balón de un árbol","Héroe Puente une dos calles","Robot Amigo recoge residuos","Patrulla ordena la biblioteca","Equipo protege un parque","Diseñadora Luz construye una rampa","Todos celebran una ciudad amable"]},
+ {slug:"reinos-magicos-personajes-para-colorear",title:"Reinos mágicos: dragones, hadas y aventuras",age:"9-12",category:"Mundos mágicos",stroke:4.9,level:3,color:"#7c3aed",welcomeTitle:"¡Cruza la puerta de la fantasía!",welcome:"Explora castillos, criaturas mágicas y viajeros de tierras imaginarias. Cada escena invita a inventar historias mientras coloreas.",back:"En cada reino fantástico comienza una historia nueva.",goal:"Estimular la imaginación narrativa y la atención al detalle mediante criaturas y personajes fantásticos de creación original.",scenes:["Dragón joven sobre una torre","Hada jardinera con alas de hojas","Sirena en un palacio submarino","Mago viajero y su biblioteca","Grifo guardián de un puente","Unicornio en el jardín lunar","Duende artesano en su taller","Fénix entre nubes","Caballera del reino de cristal","Gigante amable y su castillo","Bosque encantado con sus guardianes","Consejo de criaturas mágicas"]},
+ {slug:"personajes-fantasticos-detalle-para-colorear",title:"Personajes fantásticos: colección de arte para colorear",age:"12+ y adultos",category:"Fantasía detallada",stroke:3.8,level:3,color:"#0f766e",welcomeTitle:"Un espacio para crear a tu manera",welcome:"Una colección de personajes originales con vestuario, ornamentos y escenarios elaborados. Disfruta una experiencia de coloreado pausada y creativa.",back:"No hay una única forma de dar color a la imaginación.",goal:"Ofrecer una actividad creativa relajante para adolescentes y adultos mediante personajes originales, composiciones ornamentales y patrones de complejidad elevada.",scenes:["Guardiana del jardín de estrellas","Viajero de los relojes antiguos","Reina de las mariposas geométricas","Músico de la ciudad flotante","Arquitecta de jardines imposibles","Exploradora de bibliotecas secretas","Dragón ornamental entre flores","Astrónoma de constelaciones","Dama del bosque de cristal","Guardián de máscaras y mosaicos","Navegante de mares celestes","Galería de personajes y motivos decorativos"]}
+
 ];
 const svgOpen=(title,desc,body,stroke)=>`<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842"><title>${title}</title><desc>${desc}</desc><rect width="595" height="842" fill="#fff"/><g fill="none" stroke="#000" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
 const C=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`, R=(x,y,w,h,r=12)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`, L=(x,y,a,b)=>`<path d="M${x} ${y} L${a} ${b}"/>`, P=(p)=>`<polygon points="${p}"/>`, Q=(d)=>`<path d="${d}"/>`, E=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
@@ -48,6 +54,56 @@ function sceneArt(book,i){
   art += [Array.from({length:10},(_,k)=>C(140+(k%5)*80,360+Math.floor(k/5)*130,18)).join(""),C(200,420,60)+R(330,360,120,120)+P("260,560 200,670 320,670"),R(150,350,110,110)+R(335,350,110,110)+L(260,405,335,405),P("295,280 330,380 440,380 350,445 385,555 295,490 205,555 240,445 150,380 260,380"),Array.from({length:6},(_,k)=>R(110+k*65,420+(k%2)*50,45,45,5)).join(""),C(190,420,35)+C(295,420,35)+C(400,420,35)+L(225,420,260,420)+L(330,420,365,420),C(180,420,30)+C(295,420,30)+C(410,420,30)+L(220,420,265,420)+L(325,420,380,420),R(150,350,120,120)+C(380,410,60)+P("295,520 240,630 350,630"),Q("M120 330 L475 330 L475 620 L120 620 Z")+Array.from({length:4},(_,k)=>L(120,390+k*60,475,390+k*60)).join(""),P("295,300 420,520 170,520")+L(295,300,295,520),Array.from({length:4},(_,k)=>C(180+(k%2)*230,350+Math.floor(k/2)*180,55)).join(""),P("295,300 390,430 295,560 200,430")][i];
  } else if(book.category==="Robótica"){
   art += [R(210,320,175,180,28)+C(255,390,13)+C(345,390,13)+Q("M260 450 Q295 475 330 450"),R(220,300,155,150,18)+L(220,360,160,420)+L(375,360,430,420)+L(260,450,230,580)+L(335,450,365,580),Array.from({length:4},(_,k)=>C(220+k*50,430,28)).join("")+L(220,430,370,430),C(295,400,90)+Q("M210 400 L160 350 M380 400 L430 350"),R(180,330,235,180,12)+L(210,370,385,370)+L(210,420,385,420)+L(210,470,385,470),C(295,400,75)+L(295,325,295,475)+L(220,400,370,400),C(295,420,65)+[0,1,2,3].map(k=>L(295,420,295+Math.cos(k*Math.PI/2)*145,420+Math.sin(k*Math.PI/2)*145)).join(""),R(250,330,90,170,15)+C(295,370,12)+C(295,430,12)+C(295,490,12),Q("M130 600 L130 350 L465 350 L465 600")+Q("M190 400 L250 480 L330 400 L400 500"),R(170,320,255,200,20)+L(170,420,425,420)+L(295,320,295,520),Q("M150 600 L220 350 L370 350 L445 600")+C(295,420,45),R(210,330,175,180,25)+C(260,390,12)+C(330,390,12)+Q("M250 455 Q295 490 340 455"),R(230,360,135,120,18)+L(295,360,295,480)][i];
+
+ } else if(book.category==="Amigos del bosque"){
+  const faces=[
+   C(295,430,115)+C(205,325,48)+C(385,325,48)+E(295,465,62,48)+C(255,415,13)+C(335,415,13)+Q("M270 480 Q295 505 320 480"),
+   C(295,440,105)+P("205,360 220,250 285,345")+P("305,345 370,250 385,360")+Q("M380 470 Q500 420 455 560 Q420 610 360 545")+C(260,425,12)+C(330,425,12)+E(295,475,38,28),
+   C(295,420,125)+C(235,350,55)+C(355,350,55)+C(255,410,28)+C(335,410,28)+C(255,410,10)+C(335,410,10),
+   C(295,470,100)+E(235,330,28,125)+E(355,330,28,125)+C(260,445,12)+C(330,445,12)+Q("M270 500 Q295 525 320 500"),
+   C(295,445,100)+C(235,355,35)+C(355,355,35)+C(260,425,12)+C(330,425,12)+Q("M275 480 L315 480")+Q("M190 460 L145 445 M400 460 L445 445"),
+   E(295,455,110,90)+Q("M200 440 Q295 320 390 440 Q420 520 295 560 Q170 520 200 440")+C(260,420,12)+C(330,420,12),
+   C(295,440,105)+C(230,345,45)+C(360,345,45)+C(260,420,14)+C(330,420,14)+Q("M260 485 Q295 515 330 485"),
+   C(295,450,105)+Array.from({length:9},(_,k)=>Q(`M${205+k*22} 380 l-12 -45 l25 18`)).join("")+C(260,430,12)+C(330,430,12),
+   C(295,445,105)+E(295,480,55,38)+Q("M205 400 Q245 350 280 395 M315 395 Q355 350 390 400")+C(260,420,12)+C(330,420,12),
+   C(295,440,100)+Q("M220 380 L180 270 L255 350 M370 380 L410 270 L335 350")+C(260,420,12)+C(330,420,12),
+   E(295,455,90,125)+C(255,410,12)+C(335,410,12)+Q("M265 480 Q295 505 325 480"),
+   C(180,420,65)+C(295,390,80)+C(410,420,65)+C(155,400,18)+C(205,400,18)+C(270,370,15)+C(320,370,15)+C(390,400,18)+C(430,400,18)
+  ]; art += faces[i]+Q("M190 570 Q295 650 400 570");
+ } else if(book.category==="Héroes cotidianos"){
+  const masks=[Q("M220 345 L180 270 L255 305 M370 345 L410 270 L335 305"),Q("M220 350 L160 290 L250 315 M370 350 L430 290 L340 315"),R(220,300,150,135,22),Q("M230 335 L185 265 L260 300 M360 335 L405 265 L330 300"),C(245,355,28)+C(345,355,28),Q("M245 300 L295 230 L345 300"),Q("M295 260 L220 400 L370 400 Z"),R(220,300,150,145,25),Q("M230 330 L190 250 L270 300"),Q("M230 330 L180 250 L275 300"),Q("M230 330 L190 250 L270 300"),[0,1,2].map(k=>C(175+k*120,370,55)).join("")]; 
+  art += C(295,355,72)+masks[i]+C(265,355,11)+C(325,355,11)+Q("M270 395 Q295 415 320 395")+R(230,445,130,150,22)+Q("M230 480 L155 590 M360 480 L435 590")+P("295,455 330,500 295,545 260,500");
+ } else if(book.category==="Mundos mágicos"){
+  const forms=[
+   Q("M190 560 Q180 360 295 300 Q410 360 400 560")+P("220,330 250,230 285,315")+P("305,315 340,230 370,330"),
+   C(295,360,60)+E(200,400,90,45)+E(390,400,90,45)+Q("M250 430 Q295 480 340 430"),
+   C(295,350,65)+Q("M250 410 Q295 450 340 410")+Q("M295 415 Q200 500 180 650 Q295 600 410 650"),
+   C(295,370,65)+P("220,330 295,210 370,330")+Q("M220 440 Q295 510 370 440"),
+   C(295,360,65)+Q("M235 320 Q190 250 155 300 M355 320 Q400 250 435 300"),
+   C(295,355,65)+Q("M240 320 Q295 200 350 320")+Q("M230 440 Q295 490 360 440"),
+   C(295,370,65)+Q("M240 320 L210 245 L285 300 M350 320 L380 245 L305 300"),
+   Q("M295 230 Q170 340 235 470 Q295 560 355 470 Q420 340 295 230"),
+   C(295,360,68)+P("235,330 180,240 270,290")+P("355,330 410,240 320,290"),
+   C(295,355,80)+Q("M215 350 L160 250 L265 300 M375 350 L430 250 L325 300"),
+   Q("M100 620 Q150 430 250 520 Q295 380 350 520 Q450 430 495 620"),
+   [0,1,2,3].map(k=>C(170+(k%2)*250,360+Math.floor(k/2)*170,55)).join("")
+  ]; art += forms[i]+C(270,390,10)+C(320,390,10)+Q("M260 445 Q295 475 330 445")+Q("M220 500 Q295 580 370 500");
+ } else if(book.category==="Fantasía detallada"){
+  const ornament=Array.from({length:12},(_,k)=>C(155+(k%4)*95,520+Math.floor(k/4)*48,12)).join("")+Array.from({length:8},(_,k)=>Q(`M${190+k*30} 250 q18 -35 36 0`)).join("");
+  const silhouettes=[
+   Q("M230 330 Q180 240 220 220 Q270 250 260 300 M360 330 Q410 240 370 220 Q320 250 330 300"),
+   P("220,300 295,190 370,300")+Q("M220 440 Q295 500 370 440"),
+   E(190,390,70,110)+E(400,390,70,110)+Q("M240 430 Q295 480 350 430"),
+   Q("M225 330 Q295 220 365 330")+Q("M240 430 Q295 470 350 430"),
+   Q("M220 300 Q170 220 240 240 M370 300 Q420 220 350 240"),
+   Q("M230 320 Q200 230 270 220 M360 320 Q390 230 320 220"),
+   Q("M220 300 Q180 220 260 230 M370 300 Q410 220 330 230"),
+   Q("M225 300 Q150 220 190 200 M365 300 Q440 220 400 200"),
+   P("220,310 190,210 270,280")+P("370,310 400,210 320,280"),
+   Q("M220 300 Q160 210 250 230 M370 300 Q430 210 340 230"),
+   Q("M220 300 Q150 240 210 200 M370 300 Q440 240 380 200"),
+   [0,1,2,3,4].map(k=>C(120+k*90,370+(k%2)*45,42)).join("")
+  ]; art += C(295,350,70)+silhouettes[i]+Q("M235 440 Q295 490 355 440")+ornament;
  } else if(book.category==="Ingeniería"){
   art += [Q("M140 560 Q295 180 455 560"),Q("M130 400 L465 400 M160 350 L435 350"),L(150,520,445,520)+L(190,400,190,620)+L(400,400,400,620),R(210,250,175,75,8),Q("M120 620 L475 620"),Q("M150 600 L220 320 L295 600 L370 320 L445 600"),Array.from({length:5},(_,k)=>L(150+k*74,420,220+k*40,620)).join(""),Q("M120 500 Q295 350 475 500"),R(210,300,175,300,10)+L(210,400,385,400),Q("M150 620 L295 280 L445 620"),Q("M100 580 L495 580")+Q("M150 580 L250 380 L345 380 L445 580"),Q("M120 620 L120 420 L295 250 L475 420 L475 620")][i];
  } else {
