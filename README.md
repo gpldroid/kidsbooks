@@ -147,18 +147,22 @@ No agregues campos al Markdown sin actualizar primero el esquema y el validador 
 - **Ritmos y sonidos** — español, edades 4–6, música, 12 escenas, 27 páginas A4.
 - **Puentes y grandes construcciones** — español, edades 6–8, ingeniería, 12 escenas, 27 páginas A4.
 - **Atlas de la Tierra y los mapas** — español, edades 8–10, geografía, 12 escenas, 27 páginas A4.
+- **Mi cuerpo y mis cinco sentidos** — español, edades 3–4, cuerpo humano y sentidos, 12 escenas, 27 páginas A4.
+- **Aventura en el océano** — español, edades 4–6, animales y hábitats marinos, 12 escenas, 27 páginas A4.
+- **Números, formas y patrones** — español, edades 6–8, matemáticas visuales, 12 escenas, 27 páginas A4.
+- **Pequeños inventores: robots y tecnología** — español, edades 8–10, robótica y pensamiento computacional, 12 escenas, 27 páginas A4.
 
-Los tres títulos de la primera serie y los tres títulos de esta nueva entrega incluyen 72 ilustraciones vectoriales SVG originales en total. Su producción diferencia el grosor de línea y la densidad de detalles por edad. Los briefs editoriales están en docs/briefs/. Los PDFs se generan de forma reproducible mediante `npm run generate:books`, que ejecuta los generadores bilingüe y por edades.
+Los doce títulos de las series publicadas y las nuevas entregas incluyen ilustraciones vectoriales SVG originales, generadas de forma reproducible por los scripts del proyecto. Su producción diferencia el grosor de línea y la densidad de detalles por edad. Los briefs editoriales están en docs/briefs/. Los PDFs se generan de forma reproducible mediante `npm run generate:books`, que ejecuta los generadores bilingüe y por edades.
 
 ## Accesibilidad de los PDF
 
-Los ocho libros de la colección actual se generan como Tagged PDF mediante LibreOffice a partir de documentos ODF estructurados. Incluyen título e idioma documental (`es-ES` o `en-US`) y textos alternativos en los elementos `Figure` para la portada y las doce ilustraciones.
+Los libros de la colección actual se generan como Tagged PDF mediante LibreOffice a partir de documentos ODF estructurados. Incluyen título e idioma documental (`es-ES` o `en-US`) y textos alternativos en los elementos `Figure` para la portada y las doce ilustraciones.
 
 **Validación automatizada completada:** los cinco PDF superaron veraPDF con el perfil PDF/UA-1 en GitHub Actions. Los cinco archivos informan `Tagged: yes`, contienen 27 páginas A4 en los títulos de la serie por edades y mantienen metadatos de título e idioma. La validación de la biblioteca también contrastó el número real de páginas con cada ficha.
 
 **Límite de la verificación:** la validación automática no sustituye una revisión humana del orden de lectura ni una prueba real con lector de pantalla. No se declara completada esa prueba manual hasta ejecutarla.
 
-El workflow de GitHub Pages comprueba después del despliegue que la página principal, las dos fichas bilingües y ambos PDF respondan correctamente mediante HTTP.
+El workflow de GitHub Pages comprueba después del despliegue que la página principal, las dos fichas bilingües y los PDF respondan correctamente mediante HTTP.
 
 ## Libro publicado de referencia
 
@@ -234,3 +238,8 @@ Guía detallada: [docs/DEPLOY-GITHUB-PAGES.md](docs/DEPLOY-GITHUB-PAGES.md).
 ## Licencias y uso responsable
 
 Publica únicamente ilustraciones originales o recursos cuyos derechos permitan su uso y distribución. Conserva el registro de licencias y revisa las condiciones de las herramientas utilizadas.
+
+
+## SEO y descubrimiento orgánico
+
+La revisión SEO de diciembre de 2026 aplica Search Essentials y SEO Starter Guide de Google: contenido original y útil, títulos y descripciones únicos, URLs descriptivas estables, canonical, enlaces rastreables, texto alternativo contextual, sitemap y robots.txt correctos, renderizado HTML estático y datos estructurados `Book` y `BreadcrumbList` coherentes con el contenido visible. Consulta [la arquitectura SEO](docs/ARQUITECTURA-SEO-Y-ENLAZADO-INTERNO.md). No se prometen posiciones ni indexación automática; deben monitorizarse en Search Console.
