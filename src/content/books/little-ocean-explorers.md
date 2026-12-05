@@ -16,6 +16,7 @@ characters:
 cover: "/images/covers/little-ocean-explorers.svg"
 pdf: "/books/little-ocean-explorers.pdf"
 featured: true
+accessibilityTagged: true
 draft: false
 publishedAt: "2026-12-04"
 ---

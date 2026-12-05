@@ -16,6 +16,7 @@ characters:
 cover: "/images/covers/pequenos-guardianes-del-bosque.svg"
 pdf: "/books/pequenos-guardianes-del-bosque.pdf"
 featured: true
+accessibilityTagged: true
 draft: false
 publishedAt: "2026-12-04"
 ---

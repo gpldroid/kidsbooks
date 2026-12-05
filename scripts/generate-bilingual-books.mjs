@@ -206,6 +206,24 @@ async function makeManifest(){
  const manifestPath=path.join(temp,"books.json");
  fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2));
  execFileSync("python3",[path.join(ROOT,"scripts/build-accessible-pdfs.py"),manifestPath],{stdio:"inherit"});
+ // Preserve legacy PDFs while normalizing their document title and primary language.
+ // Do not rewrite the two newly tagged PDFs with pdf-lib: doing so would discard their structure tree.
+ const generatedSlugs = new Set(books.map(book => book.slug));
+ const contentDir = path.join(ROOT, "src/content/books");
+ for (const file of fs.readdirSync(contentDir).filter(name => name.endsWith(".md"))) {
+  const {data} = matter(fs.readFileSync(path.join(contentDir, file), "utf8"));
+  if (generatedSlugs.has(data.slug) || typeof data.pdf !== "string") continue;
+  const pdfPath = path.join(ROOT, "public", data.pdf.replace(/^\\//, ""));
+  if (!fs.existsSync(pdfPath)) continue;
+  const document = await PDFDocument.load(fs.readFileSync(pdfPath));
+  const title = typeof data.title === "string" ? data.title : "KidsBooks";
+  const language = data.language === "en" ? "en-US" : "es-ES";
+  const currentLanguage = document.getLanguage();
+  let changed = false;
+  if (document.getTitle() !== title) { document.setTitle(title, {showInWindowTitleBar:true}); changed = true; }
+  if (currentLanguage !== language) { document.setLanguage(language); changed = true; }
+  if (changed) { fs.writeFileSync(pdfPath, await document.save()); console.log("Normalized legacy PDF metadata: " + path.basename(pdfPath)); }
+ }
 }
 fs.mkdirSync(path.join(ROOT,"public/books"),{recursive:true});
 await makeManifest();
