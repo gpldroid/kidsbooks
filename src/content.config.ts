@@ -16,6 +16,7 @@ const books = defineCollection({
     cover: z.string().startsWith("/"),
     pdf: z.string().startsWith("/").optional(),
     featured: z.boolean().default(false),
+    accessibilityTagged: z.boolean().default(false),
     draft: z.boolean().default(false),
     publishedAt: z.coerce.date()
   }).superRefine((book, context) => {

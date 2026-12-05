@@ -20,6 +20,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Install PDF production tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer poppler-utils locales
+          sudo locale-gen en_US.UTF-8 es_ES.UTF-8
+          python3 -m pip install --user odfpy
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -28,6 +34,10 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Validate book content
         run: npm run validate
+      - name: Validate PDF/UA-1 with veraPDF
+        run: |
+          docker run --rm -v "$PWD:/data" ghcr.io/verapdf/cli:v1.31.212 --flavour ua1 /data/public/books/pequenos-guardianes-del-bosque.pdf
+          docker run --rm -v "$PWD:/data" ghcr.io/verapdf/cli:v1.31.212 --flavour ua1 /data/public/books/little-ocean-explorers.pdf
       - name: Run tests
         run: npm test
       - name: Check Astro and TypeScript
@@ -66,15 +76,9 @@ jobs:
             echo "Checking $url"
             success=false
             for attempt in {1..10}; do
-              if curl --fail --silent --show-error --location --output /dev/null "$url"; then
-                success=true
-                break
-              fi
+              if curl --fail --silent --show-error --location --output /dev/null "$url"; then success=true; break; fi
               echo "Attempt $attempt failed; retrying in 15 seconds."
               sleep 15
             done
-            if [ "$success" != true ]; then
-              echo "::error::Public URL did not become available: $url"
-              exit 1
-            fi
+            if [ "$success" != true ]; then echo "::error::Public URL did not become available: $url"; exit 1; fi
           done

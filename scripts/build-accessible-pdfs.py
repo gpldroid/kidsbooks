@@ -7,7 +7,7 @@ from odf.style import Style, MasterPage, PageLayout, PageLayoutProperties, Parag
 from odf.text import P, H
 from odf.draw import Frame, Image
 from odf.svg import Title as SvgTitle, Desc as SvgDesc
-from odf.meta import Title as MetaTitle, Creator, Subject, Description, Language
+from odf.dc import Title as MetaTitle, Creator, Subject, Description, Language
 
 ROOT = Path(__file__).resolve().parents[1]
 PDF_DIR = ROOT / "public" / "books"
@@ -97,9 +97,13 @@ def build_book(book):
     out_dir = Path(tempfile.mkdtemp(prefix="kidsbooks-odt-"))
     odt_path = out_dir / (book["slug"] + ".odt")
     doc.save(str(odt_path))
+    env = os.environ.copy()
+    locale = "en_US.UTF-8" if book["language"] == "en" else "es_ES.UTF-8"
+    env["LANG"] = locale
+    env["LC_ALL"] = locale
     subprocess.run(["libreoffice", "--headless", "--convert-to",
         'pdf:writer_pdf_Export:{"PDFUACompliance":{"type":"boolean","value":"true"},"UseTaggedPDF":{"type":"boolean","value":"true"}}',
-        "--outdir", str(out_dir), str(odt_path)], check=True, capture_output=True, text=True)
+        "--outdir", str(out_dir), str(odt_path)], check=True, capture_output=True, text=True, env=env)
     generated = out_dir / (book["slug"] + ".pdf")
     if not generated.exists():
         raise RuntimeError("LibreOffice did not create " + str(generated))
