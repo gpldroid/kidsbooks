@@ -42,3 +42,30 @@ Ejemplos de frases: `libro para colorear unicornios`, `dibujos de frutas para ni
 ## Nota SEO
 
 El campo HTML `meta keywords` se conserva como metadato complementario, pero no es una señal principal de posicionamiento en Google. La prioridad es la coherencia temática entre títulos, descripciones, contenido visible, categorías, datos estructurados y enlaces internos.
+
+
+## SEO técnico y editorial — revisión 2026
+
+La implementación sigue las recomendaciones vigentes de Google Search Central; no existe una fórmula ni un marcado que garantice posiciones. La prioridad es contenido útil para personas, rastreo fiable, páginas accesibles y metadatos descriptivos.
+
+### Requisitos aplicados y controles
+
+- Cada ficha conserva una URL estable, descriptiva y con barra final; no se cambian slugs ya publicados.
+- Cada página tiene título y descripción únicos, encabezado H1 descriptivo, canonical absoluto y etiquetas Open Graph/Twitter coherentes.
+- Las fichas de libros incluyen datos estructurados `Book` con nombre, descripción, portada, idioma, páginas, audiencia por edad, fecha, URL y enlace al PDF; las migas de pan se representan con `BreadcrumbList`.
+- Los datos estructurados describen contenido visible y no añaden valoraciones, autorías, ISBN ni ofertas que no estén acreditadas.
+- Las portadas y las ilustraciones tienen nombres de archivo descriptivos, texto alternativo y contexto textual cercano.
+- Las páginas enlazan a categorías, catálogo y libros relacionados con texto de enlace comprensible.
+- Sitemap XML y robots.txt se publican bajo el prefijo correcto de GitHub Pages; las páginas públicas no llevan `noindex`.
+- Las descargas PDF son enlaces directos y comprobables; la ficha describe edad, tema y número de páginas antes de la descarga.
+- Se conserva el renderizado estático de Astro para facilitar descubrimiento, lectura y rastreo sin depender de JavaScript para el contenido principal.
+
+### Checklist previo al release
+
+1. Ejecutar generación de libros, validación de contenido y PDFs, pruebas, Astro/TypeScript y build.
+2. Validar los JSON-LD con Rich Results Test / Schema Markup Validator; la presencia de `Book` o `BreadcrumbList` no garantiza rich results.
+3. Revisar sitemap, robots.txt, canonical, enlaces internos, alt text y respuestas HTTP de las páginas y PDFs.
+4. Comprobar Core Web Vitals en datos de campo cuando haya suficientes visitas; no sustituirها بنتائج Lighthouse وحدها.
+5. En Search Console, inspeccionar URLs representativas, إرسال sitemap، ومراقبة الفهرسة وتقارير الأداء بعد النشر.
+
+La indexación y ترتيب النتائج قرارات Google؛ لا يمكن ضمانها عبر تعديل الشيفرة وحده.
