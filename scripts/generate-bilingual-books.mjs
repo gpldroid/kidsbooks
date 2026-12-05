@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { PDFDocument, PDFName, StandardFonts, rgb } from "pdf-lib";
+import { PDFDocument, PDFName, PDFString, StandardFonts, rgb } from "pdf-lib";
 import matter from "gray-matter";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const W=595.2756,H=841.8898,BLACK=rgb(0,0,0);
@@ -213,12 +213,13 @@ async function makeManifest(){
  for (const file of fs.readdirSync(contentDir).filter(name => name.endsWith(".md"))) {
   const {data} = matter(fs.readFileSync(path.join(contentDir, file), "utf8"));
   if (generatedSlugs.has(data.slug) || typeof data.pdf !== "string") continue;
-  const pdfPath = path.join(ROOT, "public", data.pdf.replace(/^\\//, ""));
+  const pdfPath = path.join(ROOT, "public", data.pdf.replace(/^\//, ""));
   if (!fs.existsSync(pdfPath)) continue;
   const document = await PDFDocument.load(fs.readFileSync(pdfPath));
   const title = typeof data.title === "string" ? data.title : "KidsBooks";
   const language = data.language === "en" ? "en-US" : "es-ES";
-  const currentLanguage = document.getLanguage();
+  const langEntry = document.catalog.get(PDFName.of("Lang"));
+  const currentLanguage = langEntry instanceof PDFString ? langEntry.decodeText() : "";
   let changed = false;
   if (document.getTitle() !== title) { document.setTitle(title, {showInWindowTitleBar:true}); changed = true; }
   if (currentLanguage !== language) { document.setLanguage(language); changed = true; }
