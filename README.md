@@ -97,6 +97,9 @@ public/
 scripts/
   book-validation.mjs
   book-validation.test.mjs
+  generate-bilingual-books.mjs
+  generate-age-books.mjs
+  build-accessible-pdfs.py
   validate-books.mjs
 docs/
 templates/
@@ -134,18 +137,21 @@ El esquema de contenido está definido en `src/content.config.ts`:
 
 No agregues campos al Markdown sin actualizar primero el esquema y el validador correspondiente.
 
-## Libros bilingües añadidos
+## Colección disponible y libros por edades
 
 - **Pequeños Guardianes del Bosque** — español, edades 4–8, 12 escenas originales, 27 páginas A4.
 - **Little Ocean Explorers** — inglés, ages 4–8, 12 original scenes, 27 A4 pages.
+- **Mis primeros vehículos** — español, edades 3–4, transporte, 12 escenas, 27 páginas A4.
+- **Aventura entre planetas** — español, edades 6–8, espacio, 12 escenas, 27 páginas A4.
+- **Pequeñas ideas para un planeta verde** — español, edades 8–10, ciencia y sostenibilidad, 12 escenas, 27 páginas A4.
 
-Los briefs editoriales están en docs/briefs/. Los PDFs se generan de forma reproducible desde scripts/generate-bilingual-books.mjs.
+Los tres títulos nuevos incluyen 36 ilustraciones vectoriales SVG originales. Su producción diferencia el grosor de línea y la densidad de detalles por edad. Los briefs editoriales están en docs/briefs/. Los PDFs se generan de forma reproducible mediante `npm run generate:books`, que ejecuta los generadores bilingüe y por edades.
 
 ## Accesibilidad de los PDF
 
-Los libros **Pequeños Guardianes del Bosque** y **Little Ocean Explorers** se generan como Tagged PDF mediante LibreOffice a partir de documentos ODF estructurados. Incluyen título e idioma documental (`es-ES` o `en-US`) y textos alternativos en los elementos `Figure` para la portada y las doce ilustraciones.
+Los cinco libros de la colección actual se generan como Tagged PDF mediante LibreOffice a partir de documentos ODF estructurados. Incluyen título e idioma documental (`es-ES` o `en-US`) y textos alternativos en los elementos `Figure` para la portada y las doce ilustraciones.
 
-**Validación automatizada completada:** ambos PDF superaron veraPDF con el perfil PDF/UA-1 en GitHub Actions. También se inspeccionó el artefacto final publicado: cada archivo informa `Tagged: yes`, contiene 27 páginas y utiliza tamaño A4.
+**Validación automatizada completada:** los cinco PDF superaron veraPDF con el perfil PDF/UA-1 en GitHub Actions. Los cinco archivos informan `Tagged: yes`, contienen 27 páginas A4 en los títulos de la serie por edades y mantienen metadatos de título e idioma. La validación de la biblioteca también contrastó el número real de páginas con cada ficha.
 
 **Límite de la verificación:** la validación automática no sustituye una revisión humana del orden de lectura ni una prueba real con lector de pantalla. No se declara completada esa prueba manual hasta ejecutarla.
 
