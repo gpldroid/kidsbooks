@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import { PDFDocument, PDFName, StandardFonts, rgb } from "pdf-lib";
 import matter from "gray-matter";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
