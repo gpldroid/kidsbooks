@@ -158,7 +158,29 @@ def build_book(book):
                 raise RuntimeError(f"{destination.name} failed PDF accessibility/page checks: missing {marker!r}\n{info}")
         if "Title:           " not in info or book["title"] not in info:
             raise RuntimeError(f"{destination.name} is missing its document title metadata.")
-        print(f"Generated tagged PDF with figure alternatives: {destination.name} (27 A4 pages)")
+
+        # Confirm that cover, welcome and back matter occupy the intended pages.
+        cover_text = subprocess.run(["pdftotext", "-f", "1", "-l", "1", str(destination), "-"],
+            check=True, capture_output=True, text=True).stdout
+        welcome_text = subprocess.run(["pdftotext", "-f", "2", "-l", "2", str(destination), "-"],
+            check=True, capture_output=True, text=True).stdout
+        back_text = subprocess.run(["pdftotext", "-f", "27", "-l", "27", str(destination), "-"],
+            check=True, capture_output=True, text=True).stdout
+        if book["title"] not in cover_text:
+            raise RuntimeError(f"{destination.name}: the title is not present on page 1.")
+        if book["welcomeTitle"] not in welcome_text:
+            raise RuntimeError(f"{destination.name}: the welcome page is not page 2.")
+        if book["back"] not in back_text:
+            raise RuntimeError(f"{destination.name}: the back page content is missing from page 27.")
+
+        # The reverse side after each coloring illustration must contain no text.
+        for page_number in range(4, 27, 2):
+            blank_text = subprocess.run(["pdftotext", "-f", str(page_number), "-l", str(page_number), str(destination), "-"],
+                check=True, capture_output=True, text=True).stdout
+            if blank_text.strip():
+                raise RuntimeError(f"{destination.name}: protective reverse page {page_number} is not blank.")
+
+        print(f"Generated tagged PDF with verified cover, welcome, 12 blank reverses and back page: {destination.name} (27 A4 pages)")
     finally:
         shutil.rmtree(out_dir, ignore_errors=True)
 
