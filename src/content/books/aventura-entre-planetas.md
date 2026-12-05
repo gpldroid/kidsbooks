@@ -14,7 +14,8 @@ keywords:
 characters: []
 cover: "/images/covers/aventura-entre-planetas.svg"
 featured: false
-accessibilityTagged: false
+pdf: "/books/aventura-entre-planetas.pdf"
+accessibilityTagged: true
 draft: true
 publishedAt: "2026-12-05"
 ---
