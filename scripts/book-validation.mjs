@@ -108,7 +108,7 @@ export async function validatePdfPageCount(pdfPath, expectedPages) {
     if (!document.getTitle()?.trim()) errors.push(`PDF ${pdfPath}: falta el título en los metadatos del documento.`);
     const languageEntry = document.catalog.get(PDFName.of("Lang"));
     const documentLanguage = languageEntry && typeof languageEntry.decodeText === "function" ? languageEntry.decodeText() : "";
-    if (!documentLanguage) errors.push(`PDF ${pdfPath}: falta el idioma principal (/Lang) en el catálogo del documento.`
+    if (!documentLanguage) errors.push(`PDF ${pdfPath}: falta el idioma principal (/Lang) en el catálogo del documento.`);
     if (actualPages !== expectedPages) {
       errors.push(`PDF ${pdfPath}: pages declara ${expectedPages}, pero el archivo contiene ${actualPages} páginas.`);
     }
