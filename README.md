@@ -243,3 +243,12 @@ Publica únicamente ilustraciones originales o recursos cuyos derechos permitan 
 ## SEO y descubrimiento orgánico
 
 La revisión SEO de diciembre de 2026 aplica Search Essentials y SEO Starter Guide de Google: contenido original y útil, títulos y descripciones únicos, URLs descriptivas estables, canonical, enlaces rastreables, texto alternativo contextual, sitemap y robots.txt correctos, renderizado HTML estático y datos estructurados `Book` y `BreadcrumbList` coherentes con el contenido visible. Consulta [la arquitectura SEO](docs/ARQUITECTURA-SEO-Y-ENLAZADO-INTERNO.md). No se prometen posiciones ni indexación automática; deben monitorizarse en Search Console.
+
+
+## Entrega de libros de personajes — diciembre de 2026
+
+Se integró PR [#15](https://github.com/gpldroid/kidsbooks/pull/15) en `main` (merge commit `97eae883e931e063c46b83b6c56068c3978083d9`). La entrega incorpora cuatro libros originales para 3–5, 6–8, 9–12 años y adolescentes/adultos, con 12 escenas por libro.
+
+**Estado de publicación:** el merge está confirmado, pero el despliegue de esta entrega todavía no está aprobado. Los workflows posteriores al merge #201 (GitHub Pages) y #110 (validación) fallaron durante `npm run validate`: la extracción de texto de PDF separó el título largo de la portada en varias líneas y el validador lo interpretó como ausente. Se corrigió la comparación para normalizar espacios y saltos de línea; es necesario que los nuevos workflows pasen, que veraPDF PDF/UA-1 termine y que las 8 URLs públicas (4 fichas y 4 PDF) respondan correctamente antes de marcar los libros como publicados.
+
+Consulta [GitHub Actions](https://github.com/gpldroid/kidsbooks/actions) para el resultado vigente. No se debe interpretar la generación parcial de tres PDF como publicación completa.
