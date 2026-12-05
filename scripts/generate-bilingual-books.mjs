@@ -2,7 +2,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { PDFDocument, PDFName, StandardFonts, rgb } from "pdf-lib";
+import matter from "gray-matter";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const W=595.2756,H=841.8898,BLACK=rgb(0,0,0);
 const books=[
@@ -155,3 +156,24 @@ async function make(book){
  fs.writeFileSync(path.join(ROOT,"public/books",book.slug+".pdf"),await pdf.save());console.log("Generated "+book.slug+".pdf: "+pdf.getPageCount()+" A4 pages");
 }
 fs.mkdirSync(path.join(ROOT,"public/books"),{recursive:true});for(const b of books)await make(b);
+// Normalize document title and primary language across every published book PDF.
+// This preserves page content while making legacy catalogue PDFs consistent.
+const contentDir=path.join(ROOT,"src/content/books");
+for(const file of fs.readdirSync(contentDir).filter(name=>name.endsWith(".md"))){
+ const {data}=matter(fs.readFileSync(path.join(contentDir,file),"utf8"));
+ if(typeof data.pdf!=="string") continue;
+ const pdfPath=path.join(ROOT,"public",data.pdf.replace(/^\//,""));
+ if(!fs.existsSync(pdfPath)) continue;
+ const document=await PDFDocument.load(fs.readFileSync(pdfPath));
+ const title=typeof data.title==="string"?data.title:"KidsBooks";
+ const language=data.language==="en"?"en-US":"es-ES";
+ const langEntry=document.catalog.get(PDFName.of("Lang"));
+ const currentLanguage=langEntry&&typeof langEntry.decodeText==="function"?langEntry.decodeText():"";
+ let changed=false;
+ if(document.getTitle()!==title){document.setTitle(title,{showInWindowTitleBar:true});changed=true;}
+ if(currentLanguage!==language){document.setLanguage(language);changed=true;}
+ if(changed){
+  fs.writeFileSync(pdfPath,await document.save());
+  console.log("Updated PDF metadata: "+path.basename(pdfPath)+" ("+language+")");
+ }
+}
