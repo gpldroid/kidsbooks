@@ -25,7 +25,7 @@ def add_heading(parent, text, level=1):
     parent.addElement(h)
     return h
 
-def add_svg(doc, parent, image_path, title, description, width="18cm", height="25.45cm"):
+def add_svg(doc, parent, image_path, title, description, width="17cm", height="24cm"):
     href = doc.addPicture(str(image_path))
     frame = Frame(name=title[:60], width=width, height=height, anchortype="paragraph")
     frame.addElement(SvgTitle(text=title))
@@ -123,6 +123,9 @@ def build_book(book):
         add_svg(doc, doc.text, ROOT / "public" / scene["image"].lstrip("/"),
             scene["title"], scene["description"])
         doc.text.addElement(P(stylename="PageStart"))
+
+    # Leave the final protective reverse page blank before the back cover.
+    doc.text.addElement(P(stylename="PageStart"))
 
     # Page 27: back page
     add_heading(doc.text, book["title"], 1)
