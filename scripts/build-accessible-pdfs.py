@@ -37,7 +37,7 @@ def add_svg(doc, parent, image_path, title, description, width="18cm", height="2
 
 def apply_figure_alternatives(pdf_path, descriptions):
     """Write ODF figure descriptions into PDF structure elements as /Alt."""
-    with pikepdf.open(pdf_path) as pdf:
+    with pikepdf.open(pdf_path, allow_overwriting_input=True) as pdf:
         struct_root = pdf.Root.get("/StructTreeRoot")
         if struct_root is None:
             raise RuntimeError(f"{pdf_path.name}: missing PDF structure tree")
